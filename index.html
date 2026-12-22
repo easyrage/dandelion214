@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dandelion (DAND) — Confidential Asset on Beam Privacy</title>
+  <link rel="icon" href="https://i.ibb.co/f6q2m0g/1000007568.png" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0e192e;
+      --accent: #00e5ff;
+      --text: #e8f1ff;
+      --muted: #8fa3bf;
+      --border: #1d2f4d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { text-align: center; padding: 2rem 0 2.5rem; }
+    .logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
+      margin-bottom: 1.25rem;
+    }
+    h1 { font-size: 2.2rem; letter-spacing: 0.04em; }
+    .ticker { color: var(--accent); font-weight: 700; }
+    .tagline { color: var(--muted); margin-top: 0.5rem; font-size: 1.05rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .stat {
+      background: rgba(7, 13, 25, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-value { font-size: 1.05rem; font-weight: 600; margin-top: 0.2rem; }
+    .clue-box {
+      background: rgba(0, 229, 255, 0.06);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-top: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img class="logo" src="https://i.ibb.co/f6q2m0g/1000007568.png" alt="Dandelion DAND Token Logo" />
+      <h1>Dandelion <span class="ticker">(DAND)</span></h1>
+      <p class="tagline">Confidential treasure-hunt token on Beam Privacy powering 12-word seed-phrase puzzles and hidden BEAM prize drops.</p>
+    </header>
+
+    <section class="card">
+      <h2>About DAND</h2>
+      <p>
+        Dandelion (DAND) is a private, community-driven Confidential Asset built on Beam's Mimblewimble blockchain
+        with a fixed max supply of 1,000,000 DAND. Inspired by the Dandelion++ privacy protocol, DAND serves as the
+        companion token for recurring cypherpunk treasure hunts—where clues, riddles, and partial Beam recovery seed
+        phrases lead solvers to fresh Beam wallets loaded with hidden BEAM and DAND prizes.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Network</div>
+          <div class="stat-value">Beam Privacy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ticker / Unit</div>
+          <div class="stat-value">DAND</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Max Supply</div>
+          <div class="stat-value">1,000,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Smallest Unit</div>
+          <div class="stat-value">Groth (10⁸)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Round 1 Treasure Hunt</h2>
+      <p><strong>Status:</strong> Coming Soon</p>
+      <p>
+        A fresh Beam wallet will be loaded with BEAM and DAND. Find and assemble all 12 recovery words using the clues
+        posted here, then restore the wallet in the official <a href="https://beam.mw" target="_blank" rel="noopener">Beam Wallet</a>
+        to claim the prize.
+      </p>
+      <div class="clue-box">
+        [ Round 1 clues will appear here ]
+      </div>
+    </section>
+
+    <footer>
+      Built on <a href="https://beam.mw" target="_blank" rel="noopener">Beam Privacy</a> · Dandelion (DAND) Confidential Asset
+    </footer>
+  </div>
+</body>
+</html>
