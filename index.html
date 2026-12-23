@@ -9,93 +9,231 @@
     :root {
       --bg: #070d19;
       --card: #0e192e;
+      --card-2: #12203b;
       --accent: #00e5ff;
+      --accent-soft: rgba(0, 229, 255, 0.14);
       --text: #e8f1ff;
-      --muted: #8fa3bf;
-      --border: #1d2f4d;
+      --muted: #93a8c4;
+      --border: #1e3252;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top, rgba(0, 229, 255, 0.12), transparent 45%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem 4rem;
+      line-height: 1.65;
+      padding: 0 1rem 4rem;
     }
-    .container { max-width: 780px; margin: 0 auto; }
-    header { text-align: center; padding: 2rem 0 2.5rem; }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(7, 13, 25, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.85rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .container { max-width: 860px; margin: 0 auto; }
+    header { text-align: center; padding: 3rem 0 2.25rem; }
     .logo {
-      width: 140px;
-      height: 140px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
       border: 2px solid var(--accent);
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
-      margin-bottom: 1.25rem;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.25);
+      margin-bottom: 1.2rem;
     }
-    h1 { font-size: 2.2rem; letter-spacing: 0.04em; }
-    .ticker { color: var(--accent); font-weight: 700; }
-    .tagline { color: var(--muted); margin-top: 0.5rem; font-size: 1.05rem; }
+    h1 { font-size: 2.3rem; letter-spacing: 0.03em; }
+    .ticker { color: var(--accent); }
+    .tagline {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0.65rem auto 1.4rem;
+      font-size: 1.05rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #041018;
+    }
+    .btn-ghost {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .btn:hover { transform: translateY(-1px); }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.5rem;
+      padding: 1.6rem 1.75rem;
+      margin-bottom: 1.4rem;
     }
     h2 {
       font-size: 1.25rem;
       color: var(--accent);
       margin-bottom: 0.85rem;
-      letter-spacing: 0.02em;
     }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
     }
     .stat {
-      background: rgba(7, 13, 25, 0.6);
+      background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1rem;
     }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-value { font-size: 1.05rem; font-weight: 600; margin-top: 0.2rem; }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .stat-value { font-size: 1.08rem; font-weight: 700; margin-top: 0.2rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      margin-bottom: 0.75rem;
+    }
     .clue-box {
-      background: rgba(0, 229, 255, 0.06);
+      background: rgba(7, 13, 25, 0.75);
       border: 1px dashed var(--accent);
       border-radius: 10px;
       padding: 1.1rem 1.25rem;
-      margin-top: 0.75rem;
+      margin: 0.9rem 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--text);
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    .hint-panel {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hint-panel.open { display: block; }
+
+    ol.rules { padding-left: 1.25rem; color: var(--muted); }
+    ol.rules li { margin-bottom: 0.5rem; }
+    ol.rules strong { color: var(--text); }
+
+    a { color: var(--accent); }
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       margin-top: 2.5rem;
     }
   </style>
 </head>
 <body>
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#">
+        <img src="https://i.ibb.co/f6q2m0g/1000007568.png" alt="DAND icon" />
+        <span>Dandelion (DAND)</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#round-1">Round 1</a>
+        <a href="#how-to-claim">How to Claim</a>
+        <a href="#archive">Archive</a>
+      </div>
+    </nav>
+  </div>
+
   <div class="container">
     <header>
       <img class="logo" src="https://i.ibb.co/f6q2m0g/1000007568.png" alt="Dandelion DAND Token Logo" />
       <h1>Dandelion <span class="ticker">(DAND)</span></h1>
-      <p class="tagline">Confidential treasure-hunt token on Beam Privacy powering 12-word seed-phrase puzzles and hidden BEAM prize drops.</p>
+      <p class="tagline">
+        Confidential treasure-hunt token on Beam Privacy powering 12-word recovery seed-phrase puzzles and hidden BEAM prize drops.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#round-1">Enter Round 1</a>
+        <a class="btn btn-ghost" href="https://beam.mw/downloads" target="_blank" rel="noopener">Get Beam Wallet</a>
+        <button class="btn btn-ghost" type="button" id="copyTickerBtn">Copy Asset: DAND</button>
+        <!-- Uncomment once your X account is live:
+        <a class="btn btn-ghost" href="https://x.com/dandelion214" target="_blank" rel="noopener">X / Updates</a>
+        -->
+      </div>
     </header>
 
-    <section class="card">
+    <section id="about" class="card">
       <h2>About DAND</h2>
       <p>
-        Dandelion (DAND) is a private, community-driven Confidential Asset built on Beam's Mimblewimble blockchain
-        with a fixed max supply of 1,000,000 DAND. Inspired by the Dandelion++ privacy protocol, DAND serves as the
-        companion token for recurring cypherpunk treasure hunts—where clues, riddles, and partial Beam recovery seed
-        phrases lead solvers to fresh Beam wallets loaded with hidden BEAM and DAND prizes.
+        Dandelion (DAND) is a community-driven Confidential Asset (#214) on Beam's Mimblewimble blockchain with a fixed max
+        supply of 1,000,000 DAND. Inspired by Dandelion++, it anchors recurring cypherpunk treasure hunts built around
+        clues, riddles, and partial Beam recovery seed phrases.
       </p>
       <div class="stats">
         <div class="stat">
@@ -103,8 +241,8 @@
           <div class="stat-value">Beam Privacy</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Ticker / Unit</div>
-          <div class="stat-value">DAND</div>
+          <div class="stat-label">Asset ID / Code</div>
+          <div class="stat-value">#214 · DAND</div>
         </div>
         <div class="stat">
           <div class="stat-label">Max Supply</div>
@@ -112,27 +250,88 @@
         </div>
         <div class="stat">
           <div class="stat-label">Smallest Unit</div>
-          <div class="stat-value">Groth (10⁸)</div>
+          <div class="stat-value">Seed</div>
         </div>
       </div>
     </section>
 
-    <section class="card">
+    <section id="round-1" class="card">
+      <span class="badge">Status: Clues Pending</span>
       <h2>Round 1 Treasure Hunt</h2>
-      <p><strong>Status:</strong> Coming Soon</p>
       <p>
-        A fresh Beam wallet will be loaded with BEAM and DAND. Find and assemble all 12 recovery words using the clues
-        posted here, then restore the wallet in the official <a href="https://beam.mw" target="_blank" rel="noopener">Beam Wallet</a>
-        to claim the prize.
+        A standalone Beam wallet will be funded before launch. Assemble the 12 recovery words from the clues below and
+        restore in the official <a href="https://beam.mw/downloads" target="_blank" rel="noopener">Beam Wallet</a> to sweep
+        the prize. Larger rounds will follow as puzzles get harder.
       </p>
+
+      <div class="stats" style="margin-bottom: 1rem;">
+        <div class="stat">
+          <div class="stat-label">Prize Pool</div>
+          <div class="stat-value">500 BEAM + 2,000 DAND</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Phrase Length</div>
+          <div class="stat-value">12 Words</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Word Order</div>
+          <div class="stat-value">1 → 12 (In Order)</div>
+        </div>
+      </div>
+
       <div class="clue-box">
-        [ Round 1 clues will appear here ]
+        <strong>Word 1–3:</strong> [Clue #1] · [Clue #2] · [Clue #3]<br />
+        <strong>Word 4–6:</strong> [Clue #4] · [Clue #5] · [Clue #6]<br />
+        <strong>Word 7–9:</strong> [Clue #7] · [Clue #8] · [Clue #9]<br />
+        <strong>Word 10–12:</strong> [Clue #10] · [Clue #11] · [Clue #12]
+      </div>
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        Funded before launch — clues drop soon.
+      </p>
+
+      <button class="btn btn-ghost" type="button" id="toggleHintBtn">Toggle Hint 1</button>
+      <div class="hint-panel" id="hintPanel">
+        Hint 1: Clues aren't live yet—check back once Round 1 officially launches.
       </div>
     </section>
 
+    <section id="how-to-claim" class="card">
+      <h2>How to Claim</h2>
+      <ol class="rules">
+        <li><strong>Install Beam Wallet:</strong> Download an official wallet from <a href="https://beam.mw/downloads" target="_blank" rel="noopener">beam.mw/downloads</a> (Beam uses its own 12-word recovery phrase format, not standard BIP-39 tools).</li>
+        <li><strong>Solve the words:</strong> Combine all clues on this page to reconstruct the full 12-word phrase.</li>
+        <li><strong>Sweep &amp; move funds:</strong> Restore the prize wallet, verify the balance, and transfer your BEAM/DAND to your own permanent wallet immediately.</li>
+      </ol>
+    </section>
+
+    <section id="archive" class="card">
+      <h2>Past Rounds &amp; Archive</h2>
+      <p style="color: var(--muted);">
+        No completed rounds yet. Once Round 1 is swept, winning notes and round summaries will be logged here.
+      </p>
+    </section>
+
     <footer>
-      Built on <a href="https://beam.mw" target="_blank" rel="noopener">Beam Privacy</a> · Dandelion (DAND) Confidential Asset
+      Built on <a href="https://beam.mw" target="_blank" rel="noopener">Beam Privacy</a> · Dandelion (DAND) · <a href="https://dandelion214.com">dandelion214.com</a>
     </footer>
   </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyTickerBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('DAND');
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = 'Copied: DAND';
+        setTimeout(() => { copyBtn.textContent = prev; }, 1500);
+      } catch (_) {}
+    });
+
+    const toggleBtn = document.getElementById('toggleHintBtn');
+    const hintPanel = document.getElementById('hintPanel');
+    toggleBtn.addEventListener('click', () => {
+      hintPanel.classList.toggle('open');
+    });
+  </script>
 </body>
 </html>
