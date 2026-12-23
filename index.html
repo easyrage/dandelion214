@@ -3,334 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dandelion (DAND) — Confidential Asset on Beam Privacy</title>
-  <link rel="icon" href="https://i.ibb.co/f6q2m0g/1000007568.png" />
+  <title>Dandelion (DAND) — Beam Confidential Asset #214</title>
+  <link rel="icon" href="1000007588.png" />
   <style>
     :root {
-      --bg: #070d19;
-      --card: #0e192e;
-      --card-2: #12203b;
-      --accent: #00e5ff;
-      --accent-soft: rgba(0, 229, 255, 0.14);
-      --text: #e8f1ff;
-      --muted: #93a8c4;
-      --border: #1e3252;
+      --bg: #050b14;
+      --card: #0c1726;
+      --border: #1e334d;
+      --text: #e6f1ff;
+      --muted: #8ea4bf;
+      --accent: #4dd0e1;
+      --accent-dim: rgba(77, 208, 225, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at top, rgba(0, 229, 255, 0.12), transparent 45%),
-        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0d2036 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.65;
-      padding: 0 1rem 4rem;
+      line-height: 1.6;
+      min-height: 100vh;
     }
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(10px);
-      background: rgba(7, 13, 25, 0.85);
-      border-bottom: 1px solid var(--border);
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
     nav {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0.85rem 0;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      align-items: center;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       font-weight: 700;
+      font-size: 1.1rem;
       color: var(--text);
-      text-decoration: none;
     }
-    .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--accent);
-    }
-    .nav-links {
-      display: flex;
-      gap: 1.1rem;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .nav-links a:hover { color: var(--accent); }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; }
+    .nav-links { display: flex; gap: 1.25rem; font-size: 0.95rem; }
 
-    .container { max-width: 860px; margin: 0 auto; }
-    header { text-align: center; padding: 3rem 0 2.25rem; }
+    header {
+      text-align: center;
+      padding: 3.5rem 0 2.5rem;
+    }
     .logo {
-      width: 136px;
-      height: 136px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.25);
-      margin-bottom: 1.2rem;
+      box-shadow: 0 0 36px rgba(77, 208, 225, 0.25);
+      margin-bottom: 1.25rem;
     }
-    h1 { font-size: 2.3rem; letter-spacing: 0.03em; }
-    .ticker { color: var(--accent); }
-    .tagline {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0.65rem auto 1.4rem;
-      font-size: 1.05rem;
-    }
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
+    h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); max-width: 600px; margin: 0 auto 1.75rem; }
+    .cta-row { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.7rem 1.15rem;
-      border-radius: 9px;
+      display: inline-block;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: 1px solid var(--accent);
-      cursor: pointer;
-      transition: 0.15s ease;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #041018;
-    }
-    .btn-ghost {
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #04101c; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.6rem 1.75rem;
-      margin-bottom: 1.4rem;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
     }
-    h2 {
-      font-size: 1.25rem;
-      color: var(--accent);
-      margin-bottom: 0.85rem;
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
     }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.9rem;
-      margin-top: 1rem;
-    }
-    .stat {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .stat-value { font-size: 1.08rem; font-weight: 700; margin-top: 0.2rem; }
-
     .badge {
       display: inline-block;
-      padding: 0.2rem 0.65rem;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--accent-soft);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--accent-dim);
       color: var(--accent);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      margin-bottom: 0.75rem;
+      border: 1px solid rgba(77, 208, 225, 0.35);
     }
-    .clue-box {
-      background: rgba(7, 13, 25, 0.75);
-      border: 1px dashed var(--accent);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-      margin: 0.9rem 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--text);
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
     }
-    .hint-panel {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 10px;
-      background: var(--card-2);
+    .stat {
+      background: rgba(5, 11, 20, 0.65);
       border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 1rem;
     }
-    .hint-panel.open { display: block; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-value { font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem; }
 
-    ol.rules { padding-left: 1.25rem; color: var(--muted); }
-    ol.rules li { margin-bottom: 0.5rem; }
-    ol.rules strong { color: var(--text); }
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 1.05rem;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .star-full { color: var(--accent); }
+    .star-empty { color: var(--border); }
+    .star-half {
+      background: linear-gradient(90deg, var(--accent) 50%, var(--border) 50%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-    a { color: var(--accent); }
+    .clues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .clue-item {
+      background: rgba(5, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+    .clue-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    ol.steps { padding-left: 1.35rem; margin-top: 0.75rem; }
+    ol.steps li { margin-bottom: 0.5rem; color: var(--muted); }
+    ol.steps li strong { color: var(--text); }
+
     footer {
       text-align: center;
+      padding: 2rem 0 3rem;
       color: var(--muted);
-      font-size: 0.86rem;
-      margin-top: 2.5rem;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
     }
   </style>
 </head>
 <body>
-  <div class="nav-wrap">
+  <div class="container">
     <nav>
       <a class="brand" href="#">
-        <img src="https://i.ibb.co/f6q2m0g/1000007568.png" alt="DAND icon" />
+        <img src="1000007588.png" alt="DAND icon" />
         <span>Dandelion (DAND)</span>
       </a>
       <div class="nav-links">
-        <a href="#about">About</a>
         <a href="#round-1">Round 1</a>
+        <a href="#tokenomics">Asset Stats</a>
         <a href="#how-to-claim">How to Claim</a>
-        <a href="#archive">Archive</a>
       </div>
     </nav>
-  </div>
 
-  <div class="container">
     <header>
-      <img class="logo" src="https://i.ibb.co/f6q2m0g/1000007568.png" alt="Dandelion DAND Token Logo" />
-      <h1>Dandelion <span class="ticker">(DAND)</span></h1>
-      <p class="tagline">
-        Confidential treasure-hunt token on Beam Privacy powering 12-word recovery seed-phrase puzzles and hidden BEAM prize drops.
+      <img class="logo" src="1000007588.png" alt="Dandelion DAND Token Logo" />
+      <h1>Dandelion Treasure Hunt</h1>
+      <p class="subtitle">
+        A confidential asset treasure hunt on the Beam Privacy network. Solve the 12-word recovery phrase puzzles to unlock hidden BEAM &amp; DAND prize wallets.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#round-1">Enter Round 1</a>
-        <a class="btn btn-ghost" href="https://beam.mw/downloads" target="_blank" rel="noopener">Get Beam Wallet</a>
-        <button class="btn btn-ghost" type="button" id="copyTickerBtn">Copy Asset: DAND</button>
-        <!-- Uncomment once your X account is live:
-        <a class="btn btn-ghost" href="https://x.com/dandelion214" target="_blank" rel="noopener">X / Updates</a>
-        -->
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#round-1">View Round 1 Clues</a>
+        <a class="btn btn-ghost" href="https://x.com/dandelion_214" target="_blank" rel="noopener">X / Updates</a>
       </div>
     </header>
 
-    <section id="about" class="card">
-      <h2>About DAND</h2>
-      <p>
-        Dandelion (DAND) is a fixed-supply Confidential Asset (#214) on Beam Privacy with 1,000,000 DAND in total.
-        Built for community treasure hunts, it ties together riddles, clues, codes and 12-word Beam recovery phrase drops.
-      </p>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">Network</div>
-          <div class="stat-value">Beam Privacy</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Asset ID / Code</div>
-          <div class="stat-value">#214 · DAND</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Max Supply</div>
-          <div class="stat-value">1,000,000</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Smallest Unit</div>
-          <div class="stat-value">Seed</div>
-        </div>
-      </div>
-    </section>
-
     <section id="round-1" class="card">
-      <span class="badge">Status: Clues Pending</span>
-      <h2>Round 1 Treasure Hunt</h2>
-      <p>
-        A standalone Beam wallet will be funded before launch. Assemble the 12 recovery words from the clues below and
-        restore in the official <a href="https://beam.mw/downloads" target="_blank" rel="noopener">Beam Wallet</a> to sweep
-        the prize. Larger rounds will follow as puzzles get harder.
-      </p>
+      <div class="card-header">
+        <h2>Round 1 — Warm-Up Hunt</h2>
+        <span class="badge">Live — Round 1</span>
+      </div>
 
-      <div class="stats" style="margin-bottom: 1rem;">
+      <div class="stats-grid">
         <div class="stat">
           <div class="stat-label">Prize Pool</div>
           <div class="stat-value">500 BEAM + 2,000 DAND</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Phrase Length</div>
-          <div class="stat-value">12 Words</div>
+          <div class="stat-label">Word Order</div>
+          <div class="stat-value">In Order (1 → 12)</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Word Order</div>
-          <div class="stat-value">1 → 12 (In Order)</div>
+          <div class="stat-label">Format</div>
+          <div class="stat-value">12-Word Beam Seed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Difficulty</div>
+          <div class="stat-value">
+            <span class="stars" aria-label="0.5 out of 5 stars">
+              <span class="star-half">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
+            </span>
+            <span style="font-size: 0.85rem; color: var(--muted); margin-left: 0.35rem;">(0.5/5)</span>
+          </div>
         </div>
       </div>
 
-      <div class="clue-box">
-        <strong>Word 1–3:</strong> [Clue #1] · [Clue #2] · [Clue #3]<br />
-        <strong>Word 4–6:</strong> [Clue #4] · [Clue #5] · [Clue #6]<br />
-        <strong>Word 7–9:</strong> [Clue #7] · [Clue #8] · [Clue #9]<br />
-        <strong>Word 10–12:</strong> [Clue #10] · [Clue #11] · [Clue #12]
+      <div class="clues-grid">
+        <div class="clue-item">
+          <div class="clue-num">Word 1</div>
+          <div>A warm-blooded animal that has hair or fur and feeds milk to its young.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 2</div>
+          <div>The organ inside your skull that does all the thinking.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 3</div>
+          <div>One ring in a chain, or a clickable web URL.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 4</div>
+          <div>A doorway in, or an item added to a contest or diary.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 5</div>
+          <div>What lets you remember past moments (or RAM in a computer).</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 6</div>
+          <div>To spot something, or a posted sign giving a heads-up.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 7</div>
+          <div>The gray cloud rising up from a campfire.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 8</div>
+          <div>A routine you do so often it becomes automatic.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 9</div>
+          <div>The sharp side of a knife, or the outer border of a cliff.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 10</div>
+          <div>A span of exactly ten years.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 11</div>
+          <div>Fishing gear, or knocking down the ball carrier in football.</div>
+        </div>
+        <div class="clue-item">
+          <div class="clue-num">Word 12</div>
+          <div>A 3D shape with six equal square faces, like a die.</div>
+        </div>
       </div>
-      <p style="color: var(--muted); font-size: 0.9rem;">
-        Funded before launch — clues drop soon.
-      </p>
+    </section>
 
-      <button class="btn btn-ghost" type="button" id="toggleHintBtn">Toggle Hint 1</button>
-      <div class="hint-panel" id="hintPanel">
-        Hint 1: Clues aren't live yet—check back once Round 1 officially launches.
+    <section id="tokenomics" class="card">
+      <div class="card-header">
+        <h2>Dandelion Asset Details</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Asset Name / Ticker</div>
+          <div class="stat-value">Dandelion (DAND)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beam Asset ID</div>
+          <div class="stat-value">#214</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Max Supply</div>
+          <div class="stat-value">1,000,000 DAND</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Smallest Unit</div>
+          <div class="stat-value">Seed (1 DAND = 10⁸ Seeds)</div>
+        </div>
       </div>
     </section>
 
     <section id="how-to-claim" class="card">
-      <h2>How to Claim</h2>
-      <ol class="rules">
-        <li><strong>Install Beam Wallet:</strong> Download an official wallet from <a href="https://beam.mw/downloads" target="_blank" rel="noopener">beam.mw/downloads</a> (Beam uses its own 12-word recovery phrase format).</li>
-        <li><strong>Solve the words:</strong> Combine all clues on this page to reconstruct the full 12-word phrase.</li>
-        <li><strong>Sweep &amp; move funds:</strong> Restore the prize wallet, verify the balance, and transfer your BEAM/DAND to your own permanent wallet immediately.</li>
+      <div class="card-header">
+        <h2>How to Claim</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>Solve all 12 clues</strong> in order to form a valid Beam 12-word recovery phrase (all lowercase).</li>
+        <li><strong>Open the Beam Wallet</strong> (Desktop or Mobile) and choose <strong>Restore Wallet</strong>.</li>
+        <li><strong>Enter the 12 words</strong> in order from 1 to 12.</li>
+        <li><strong>Sweep the funds</strong> to your own personal Beam wallet address to claim the prize before someone else does!</li>
       </ol>
     </section>
 
-    <section id="archive" class="card">
-      <h2>Past Rounds &amp; Archive</h2>
-      <p style="color: var(--muted);">
-        No completed rounds yet. Once Round 1 is swept, winning notes and round summaries will be logged here.
-      </p>
-    </section>
-
     <footer>
-      Built on <a href="https://beam.mw" target="_blank" rel="noopener">Beam Privacy</a> · Dandelion (DAND) · <a href="https://dandelion214.com">dandelion214.com</a>
+      <p>
+        Dandelion (DAND) · Beam Confidential Asset #214 ·
+        <a href="https://x.com/dandelion_214" target="_blank" rel="noopener">@dandelion_214</a> ·
+        <a href="mailto:support@dandelion214.com">support@dandelion214.com</a>
+      </p>
     </footer>
   </div>
-
-  <script>
-    const copyBtn = document.getElementById('copyTickerBtn');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('DAND');
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = 'Copied: DAND';
-        setTimeout(() => { copyBtn.textContent = prev; }, 1500);
-      } catch (_) {}
-    });
-
-    const toggleBtn = document.getElementById('toggleHintBtn');
-    const hintPanel = document.getElementById('hintPanel');
-    toggleBtn.addEventListener('click', () => {
-      hintPanel.classList.toggle('open');
-    });
-  </script>
 </body>
 </html>
