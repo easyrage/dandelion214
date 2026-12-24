@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Crypto — Dandelion (DAND)</title>
+  <link rel="icon" href="1000007588.png" />
+  <style>
+    :root {
+      --bg: #050b14;
+      --card: #0c1726;
+      --border: #1e334d;
+      --text: #e6f1ff;
+      --muted: #8ea4bf;
+      --accent: #4dd0e1;
+      --accent-dim: rgba(77, 208, 225, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0d2036 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; }
+    .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.95rem; }
+
+    header { padding: 2.5rem 0 1.5rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); max-width: 680px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin-bottom: 1.35rem;
+    }
+    h2 { font-size: 1.25rem; margin-bottom: 0.55rem; color: var(--accent); }
+    p { color: var(--muted); margin-bottom: 0.75rem; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="index.html">
+        <img src="1000007588.png" alt="DAND icon" />
+        <span>Dandelion (DAND)</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#round-1">Round 1</a>
+        <a href="puzzles.html">Puzzles &amp; Games</a>
+        <a href="learn.html">Learn Crypto</a>
+        <a href="index.html#how-to-claim">How to Claim</a>
+      </div>
+    </nav>
+
+    <header>
+      <h1>How Keys &amp; Recovery Phrases Link Together</h1>
+      <p class="subtitle">
+        A quick primer on seed words, private keys, wallet addresses, and why puzzle wallets should always be swept.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Recovery Phrase (Seed)</h2>
+      <p>
+        A <strong>12-word recovery phrase</strong> is a human-readable encoding of high-entropy randomness. Instead of memorizing a long string of bits, your wallet maps that entropy to dictionary words in a specific order.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Private Keys &amp; Addresses</h2>
+      <p>
+        Your wallet uses key-derivation math to turn the seed into <strong>private keys</strong> (which authorize spending) and corresponding public identifiers/addresses (which receive funds).
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Why They Are Permanently Linked</h2>
+      <p>
+        Because the derivation is deterministic, restoring the same 12 words in a compatible wallet—such as the <a href="https://beam.mw/downloads" target="_blank" rel="noopener">Beam Wallet</a>—reconstructs the same spending authority. Anyone who knows all 12 words can move the balance.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Sweeping Prize Wallets Safely</h2>
+      <p>
+        In a treasure hunt, a puzzle wallet is temporary. Once you restore it, <strong>sweep</strong> (send) any BEAM or DAND to a separate personal wallet you control, and never reuse a public puzzle seed for long-term savings.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Dandelion (DAND) · <a href="index.html">Home</a> · <a href="puzzles.html">Puzzles &amp; Games</a> ·
+        <a href="mailto:support@dandelion214.com">support@dandelion214.com</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
