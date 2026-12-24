@@ -31,6 +31,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 1.1rem 0;
       border-bottom: 1px solid var(--border);
     }
@@ -43,21 +45,18 @@
       color: var(--text);
     }
     .brand img { width: 32px; height: 32px; border-radius: 50%; }
-    .nav-links { display: flex; gap: 1.25rem; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.95rem; }
 
-    header {
-      text-align: center;
-      padding: 3.5rem 0 2.5rem;
-    }
+    header { text-align: center; padding: 3.25rem 0 2.25rem; }
     .logo {
-      width: 140px;
-      height: 140px;
+      width: min(240px, 62vw);
+      height: min(240px, 62vw);
       border-radius: 50%;
-      box-shadow: 0 0 36px rgba(77, 208, 225, 0.25);
+      box-shadow: 0 0 48px rgba(77, 208, 225, 0.32);
       margin-bottom: 1.25rem;
     }
     h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
-    .subtitle { color: var(--muted); max-width: 600px; margin: 0 auto 1.75rem; }
+    .subtitle { color: var(--muted); max-width: 620px; margin: 0 auto 1.75rem; }
     .cta-row { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-block;
@@ -65,9 +64,8 @@
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.92; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
     .btn-primary { background: var(--accent); color: #04101c; }
     .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
 
@@ -92,15 +90,13 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
       background: var(--accent-dim);
       color: var(--accent);
       border: 1px solid rgba(77, 208, 225, 0.35);
     }
-
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1rem;
     }
     .stat {
@@ -110,47 +106,31 @@
       padding: 1rem;
     }
     .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-value { font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem; }
-
-    .stars {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      font-size: 1.05rem;
-      line-height: 1;
-      vertical-align: middle;
-    }
-    .star-full { color: var(--accent); }
-    .star-empty { color: var(--border); }
-    .star-half {
-      background: linear-gradient(90deg, var(--accent) 50%, var(--border) 50%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .stat-value { font-size: 1.05rem; font-weight: 700; margin-top: 0.25rem; }
 
     .clues-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.9rem;
-      margin-top: 1.25rem;
+      grid-template-columns: repeat(3, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.15rem;
     }
-    .clue-item {
+    @media (max-width: 720px) {
+      .clues-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .clues-grid { grid-template-columns: 1fr; }
+    }
+    .clue {
       background: rgba(5, 11, 20, 0.65);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.95rem 1.05rem;
+      padding: 0.9rem 1rem;
     }
-    .clue-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.25rem;
-    }
+    .clue strong { color: var(--accent); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .clue span { color: var(--muted); font-size: 0.92rem; }
 
     ol.steps { padding-left: 1.35rem; margin-top: 0.75rem; }
-    ol.steps li { margin-bottom: 0.5rem; color: var(--muted); }
+    ol.steps li { margin-bottom: 0.55rem; color: var(--muted); }
     ol.steps li strong { color: var(--text); }
 
     footer {
@@ -166,14 +146,17 @@
 <body>
   <div class="container">
     <nav>
-      <a class="brand" href="#">
+      <a class="brand" href="index.html">
         <img src="1000007588.png" alt="DAND icon" />
         <span>Dandelion (DAND)</span>
       </a>
       <div class="nav-links">
-        <a href="#round-1">Round 1</a>
-        <a href="#tokenomics">Asset Stats</a>
-        <a href="#how-to-claim">How to Claim</a>
+        <a href="index.html#round-1">Round 1</a>
+        <a href="puzzles.html">Puzzles &amp; Games</a>
+        <a href="learn.html">Learn Crypto</a>
+        <a href="index.html#asset-stats">Asset Stats</a>
+        <a href="index.html#how-to-claim">How to Claim</a>
+        <a href="https://x.com/dandelion_214" target="_blank" rel="noopener">X</a>
       </div>
     </nav>
 
@@ -184,7 +167,9 @@
         A confidential asset treasure hunt on the Beam Privacy network. Solve the 12-word recovery phrase puzzles to unlock hidden BEAM &amp; DAND prize wallets.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#round-1">View Round 1 Clues</a>
+        <a class="btn btn-primary" href="index.html#round-1">View Round 1 Clues</a>
+        <a class="btn btn-ghost" href="puzzles.html">Puzzles &amp; Games</a>
+        <a class="btn btn-ghost" href="learn.html">Keys &amp; Seed Guide</a>
         <a class="btn btn-ghost" href="https://x.com/dandelion_214" target="_blank" rel="noopener">X / Updates</a>
       </div>
     </header>
@@ -194,7 +179,6 @@
         <h2>Round 1 — Warm-Up Hunt</h2>
         <span class="badge">Live — Round 1</span>
       </div>
-
       <div class="stats-grid">
         <div class="stat">
           <div class="stat-label">Prize Pool</div>
@@ -210,68 +194,27 @@
         </div>
         <div class="stat">
           <div class="stat-label">Difficulty</div>
-          <div class="stat-value">
-            <span class="stars" aria-label="0.5 out of 5 stars">
-              <span class="star-half">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span>
-            </span>
-            <span style="font-size: 0.85rem; color: var(--muted); margin-left: 0.35rem;">(0.5/5)</span>
-          </div>
+          <div class="stat-value">0.5 / 5 ★</div>
         </div>
       </div>
 
       <div class="clues-grid">
-        <div class="clue-item">
-          <div class="clue-num">Word 1</div>
-          <div>A warm-blooded animal that has hair or fur and feeds milk to its young.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 2</div>
-          <div>The organ inside your skull that does all the thinking.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 3</div>
-          <div>One ring in a chain, or a clickable web URL.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 4</div>
-          <div>A doorway in, or an item added to a contest or diary.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 5</div>
-          <div>What lets you remember past moments (or RAM in a computer).</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 6</div>
-          <div>To spot something, or a posted sign giving a heads-up.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 7</div>
-          <div>The gray cloud rising up from a campfire.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 8</div>
-          <div>A routine you do so often it becomes automatic.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 9</div>
-          <div>The sharp side of a knife, or the outer border of a cliff.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 10</div>
-          <div>A span of exactly ten years.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 11</div>
-          <div>Fishing gear, or knocking down the ball carrier in football.</div>
-        </div>
-        <div class="clue-item">
-          <div class="clue-num">Word 12</div>
-          <div>A 3D shape with six equal square faces, like a die.</div>
-        </div>
+        <div class="clue"><strong>Word 1</strong><span>A warm-blooded animal that has hair or fur and feeds milk to its young.</span></div>
+        <div class="clue"><strong>Word 2</strong><span>The organ inside your skull that does all the thinking.</span></div>
+        <div class="clue"><strong>Word 3</strong><span>One ring in a chain, or a clickable web URL.</span></div>
+        <div class="clue"><strong>Word 4</strong><span>A doorway in, or an item added to a contest or diary.</span></div>
+        <div class="clue"><strong>Word 5</strong><span>What lets you remember past moments (or RAM in a computer).</span></div>
+        <div class="clue"><strong>Word 6</strong><span>To spot something, or a posted sign giving a heads-up.</span></div>
+        <div class="clue"><strong>Word 7</strong><span>The gray cloud rising up from a campfire.</span></div>
+        <div class="clue"><strong>Word 8</strong><span>A routine you do so often it becomes automatic.</span></div>
+        <div class="clue"><strong>Word 9</strong><span>The sharp side of a knife, or the outer border of a cliff.</span></div>
+        <div class="clue"><strong>Word 10</strong><span>A span of exactly ten years.</span></div>
+        <div class="clue"><strong>Word 11</strong><span>Fishing gear, or knocking down the ball carrier in football.</span></div>
+        <div class="clue"><strong>Word 12</strong><span>A 3D shape with six equal square faces, like a die.</span></div>
       </div>
     </section>
 
-    <section id="tokenomics" class="card">
+    <section id="asset-stats" class="card">
       <div class="card-header">
         <h2>Dandelion Asset Details</h2>
       </div>
@@ -301,7 +244,10 @@
       </div>
       <ol class="steps">
         <li><strong>Solve all 12 clues</strong> in order to form a valid Beam 12-word recovery phrase (all lowercase).</li>
-        <li><strong>Open the Beam Wallet</strong> (Desktop or Mobile) and choose <strong>Restore Wallet</strong>.</li>
+        <li>
+          <strong>Open the <a href="https://beam.mw/" target="_blank" rel="noopener">Beam Wallet</a></strong>
+          (Desktop or Mobile) and choose <strong>Restore Wallet</strong>.
+        </li>
         <li><strong>Enter the 12 words</strong> in order from 1 to 12.</li>
         <li><strong>Sweep the funds</strong> to your own personal Beam wallet address to claim the prize before someone else does!</li>
       </ol>
@@ -311,6 +257,8 @@
       <p>
         Dandelion (DAND) · Beam Confidential Asset #214 ·
         <a href="https://x.com/dandelion_214" target="_blank" rel="noopener">@dandelion_214</a> ·
+        <a href="puzzles.html">Puzzles &amp; Games</a> ·
+        <a href="learn.html">Learn Crypto</a> ·
         <a href="mailto:support@dandelion214.com">support@dandelion214.com</a>
       </p>
     </footer>
