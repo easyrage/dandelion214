@@ -14,6 +14,7 @@
       --muted: #8ea4bf;
       --accent: #4dd0e1;
       --accent-dim: rgba(77, 208, 225, 0.14);
+      --gold: #ffd166;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -46,10 +47,11 @@
     }
     .brand img { width: 32px; height: 32px; border-radius: 50%; }
     .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav-links .xmas-link { color: var(--gold); font-weight: 600; }
 
     header { padding: 2.5rem 0 1.5rem; }
     h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); max-width: 660px; }
+    .subtitle { color: var(--muted); max-width: 680px; }
 
     .card {
       background: var(--card);
@@ -101,7 +103,7 @@
       padding: 0.75rem;
     }
     .slot label { display: block; font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 0.3rem; }
-    .slot input {
+    .slot input, .slot select {
       width: 100%;
       padding: 0.45rem 0.6rem;
       border-radius: 6px;
@@ -124,6 +126,7 @@
       letter-spacing: 0.22em;
       color: var(--accent);
       margin-bottom: 0.35rem;
+      word-break: break-word;
     }
     .scramble-hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
     .scramble-input {
@@ -148,7 +151,12 @@
     }
     .btn-primary { background: var(--accent); color: #04101c; }
     .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(5, 11, 20, 0.65); }
-    .game-status { margin-top: 0.85rem; color: var(--muted); font-size: 0.92rem; }
+    .game-status {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
 
     footer {
       text-align: center;
@@ -169,20 +177,105 @@
       </a>
       <div class="nav-links">
         <a href="index.html#round-1">Round 1</a>
+        <a class="xmas-link" href="round2.html">Round 2 (Xmas)</a>
         <a href="puzzles.html">Puzzles &amp; Games</a>
         <a href="learn.html">Learn Crypto</a>
-        <a href="index.html#how-to-claim">How to Claim</a>
+        <a href="puzzles.html#difficulty-scale">Difficulty</a>
       </div>
     </nav>
 
     <header>
       <h1>Puzzles &amp; Games</h1>
       <p class="subtitle">
-        Difficulty tiers, offline scratchpad, cipher decoder, and word scramble mini-games for Dandelion (DAND).
+        100-word crypto scramble, multi-mode cipher &amp; SHA hash lab, offline 12-word scratchpad, and difficulty tiers.
       </p>
     </header>
 
     <section class="card">
+      <div class="card-header">
+        <h2>Offline 12-Word Scratchpad</h2>
+        <span class="badge">Local Only</span>
+      </div>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Type your solved guesses into slots 1–12 to check spacing and count locally. Nothing is sent over the network.
+      </p>
+
+      <div class="game-slots" id="slots"></div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" type="button" onclick="checkScratchpad()">Check Count &amp; Format</button>
+        <button class="btn btn-ghost" type="button" onclick="clearScratchpad()">Clear Slots</button>
+      </div>
+      <div class="game-status" id="game-status">0 of 12 slots filled.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Mini-Game: Cipher &amp; Hash Lab</h2>
+        <span class="badge">Caesar · ROT13 · Atbash · Base64 · Hex · SHA</span>
+      </div>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Decode ciphers, convert encodings, or compute SHA-256/SHA-1 digests locally. Note: SHA hashes are one-way digests, not reversible ciphers.
+      </p>
+
+      <div class="cipher-grid">
+        <div class="slot">
+          <label for="cipher-mode">Mode</label>
+          <select id="cipher-mode" onchange="syncCipherControls()">
+            <option value="caesar-decode">Caesar (Shift Back)</option>
+            <option value="caesar-encode">Caesar (Shift Forward)</option>
+            <option value="rot13">ROT13</option>
+            <option value="atbash">Atbash (A↔Z)</option>
+            <option value="base64-decode">Base64 Decode</option>
+            <option value="base64-encode">Base64 Encode</option>
+            <option value="hex-decode">Hex Decode</option>
+            <option value="hex-encode">Hex Encode</option>
+            <option value="sha256">SHA-256 Digest</option>
+            <option value="sha1">SHA-1 Digest</option>
+          </select>
+        </div>
+        <div class="slot" style="grid-column: span 2;">
+          <label for="cipher-input">Input Text</label>
+          <input id="cipher-input" type="text" value="QNQRYVBA" autocomplete="off" />
+        </div>
+        <div class="slot" id="shift-slot">
+          <label for="cipher-shift">Shift (0–25)</label>
+          <input id="cipher-shift" type="number" min="0" max="25" value="13" />
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" type="button" onclick="runCipherLab()">Run</button>
+        <button class="btn btn-ghost" type="button" onclick="cycleSampleCipher()">Load Sample</button>
+      </div>
+      <div class="game-status" id="cipher-output">Caesar (-13): DANDELION</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Mini-Game: Crypto Word Scramble</h2>
+        <span class="badge">100 Words · Local Only</span>
+      </div>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Unscramble 100 crypto, privacy, and Beam-related words. Keep live recovery phrases out of client-side scripts.
+      </p>
+
+      <div class="scramble-box">
+        <div class="scrambled-word" id="scramble-word">L O A D I N G</div>
+        <div class="scramble-hint" id="scramble-hint">Hint: ...</div>
+        <input class="scramble-input" id="scramble-guess" type="text" autocomplete="off" placeholder="Type your guess..." />
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" type="button" onclick="checkScramble()">Check Answer</button>
+        <button class="btn btn-ghost" type="button" onclick="reshuffleCurrent()">Shuffle Letters</button>
+        <button class="btn btn-ghost" type="button" onclick="nextScramble()">Next Word</button>
+        <button class="btn btn-ghost" type="button" onclick="randomScramble()">Random Word</button>
+      </div>
+      <div class="game-status" id="scramble-status">Word 1 of 100</div>
+    </section>
+
+    <section id="difficulty-scale" class="card">
       <div class="card-header">
         <h2>Difficulty Scale</h2>
         <span class="badge">0.5 ★ – 5 ★</span>
@@ -222,82 +315,16 @@
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Offline 12-Word Scratchpad</h2>
-        <span class="badge">Local Only</span>
-      </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Type your solved guesses into slots 1–12 to check spacing and count locally. Nothing is sent over the network.
-      </p>
-
-      <div class="game-slots" id="slots"></div>
-
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" type="button" onclick="checkScratchpad()">Check Count &amp; Format</button>
-        <button class="btn btn-ghost" type="button" onclick="clearScratchpad()">Clear Slots</button>
-      </div>
-      <div class="game-status" id="game-status">0 of 12 slots filled.</div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>Mini-Game: Caesar Cipher Decoder</h2>
-        <span class="badge">Local Only</span>
-      </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Shift letters back by the key to decode bonus hunt hints. Works completely offline.
-      </p>
-
-      <div class="cipher-grid">
-        <div class="slot">
-          <label for="cipher-input">Ciphertext</label>
-          <input id="cipher-input" type="text" value="QNQRYVBA" autocomplete="off" />
-        </div>
-        <div class="slot">
-          <label for="cipher-shift">Shift Back (0–25)</label>
-          <input id="cipher-shift" type="number" min="0" max="25" value="13" />
-        </div>
-      </div>
-
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" type="button" onclick="decodeCipher()">Decode</button>
-        <button class="btn btn-ghost" type="button" onclick="cycleSampleCipher()">Load Sample Clue</button>
-      </div>
-      <div class="game-status" id="cipher-output">Decoded (shift -13): DANDELION</div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>Mini-Game: Word Scramble</h2>
-        <span class="badge">Local Only</span>
-      </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Unscramble practice hunt and crypto words. Keep live recovery phrases out of client-side scripts.
-      </p>
-
-      <div class="scramble-box">
-        <div class="scrambled-word" id="scramble-word">E E D S</div>
-        <div class="scramble-hint" id="scramble-hint">Hint: Starting point for a wallet backup.</div>
-        <input class="scramble-input" id="scramble-guess" type="text" autocomplete="off" placeholder="Type your guess..." />
-      </div>
-
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" type="button" onclick="checkScramble()">Check Answer</button>
-        <button class="btn btn-ghost" type="button" onclick="nextScramble()">Next Word</button>
-      </div>
-      <div class="game-status" id="scramble-status">Word 1 of 4</div>
-    </section>
-
     <footer>
       <p>
-        Dandelion (DAND) · <a href="index.html">Home</a> · <a href="learn.html">Learn Crypto</a> ·
+        Dandelion (DAND) · <a href="index.html">Home</a> · <a href="round2.html">Round 2 (Xmas)</a> · <a href="learn.html">Learn Crypto</a> ·
         <a href="mailto:support@dandelion214.com">support@dandelion214.com</a>
       </p>
     </footer>
   </div>
 
   <script>
+    // 1. Offline 12-Word Scratchpad
     const slotsContainer = document.getElementById("slots");
     for (let i = 1; i <= 12; i++) {
       const div = document.createElement("div");
@@ -331,49 +358,240 @@
       document.getElementById("game-status").textContent = "0 of 12 slots filled.";
     }
 
+    // 2. Cipher & Hash Lab
     const sampleCiphers = [
-      { text: "QNQRYVBA", shift: 13 },
-      { text: "GDPH", shift: 3 },
-      { text: "FRGH", shift: 3 }
+      { mode: "caesar-decode", text: "QNQRYVBA", shift: 13 },
+      { mode: "rot13", text: "Ornz Cevivpl", shift: 13 },
+      { mode: "atbash", text: "WZMWVORLM", shift: 0 },
+      { mode: "base64-decode", text: "RGFuZGVsaW9u", shift: 0 },
+      { mode: "hex-decode", text: "44414e44", shift: 0 },
+      { mode: "sha256", text: "dandelion", shift: 0 }
     ];
     let sampleIndex = 0;
 
-    function shiftText(str, amount) {
+    function shiftAlpha(str, amount) {
+      const norm = ((amount % 26) + 26) % 26;
       return str.replace(/[a-z]/gi, (ch) => {
         const base = ch >= "a" && ch <= "z" ? 97 : 65;
-        const code = ch.charCodeAt(0) - base;
-        return String.fromCharCode(((code - amount) % 26 + 26) % 26 + base);
+        return String.fromCharCode(((ch.charCodeAt(0) - base + norm) % 26) + base);
       });
     }
 
-    function decodeCipher() {
-      const text = document.getElementById("cipher-input").value;
+    function atbashAlpha(str) {
+      return str.replace(/[a-z]/gi, (ch) => {
+        const isLower = ch >= "a" && ch <= "z";
+        const base = isLower ? 97 : 65;
+        return String.fromCharCode(base + (25 - (ch.charCodeAt(0) - base)));
+      });
+    }
+
+    function hexEncode(str) {
+      return Array.from(new TextEncoder().encode(str))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function hexDecode(hex) {
+      const clean = hex.replace(/\s+/g, "");
+      if (!/^[0-9a-fA-F]*$/.test(clean) || clean.length % 2 !== 0) {
+        throw new Error("Invalid hex string");
+      }
+      const bytes = new Uint8Array(clean.length / 2);
+      for (let i = 0; i < clean.length; i += 2) {
+        bytes[i / 2] = parseInt(clean.slice(i, i + 2), 16);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function shaDigest(algo, str) {
+      const buf = await crypto.subtle.digest(algo, new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function syncCipherControls() {
+      const mode = document.getElementById("cipher-mode").value;
+      const shiftSlot = document.getElementById("shift-slot");
+      shiftSlot.style.display = (mode === "caesar-decode" || mode === "caesar-encode") ? "block" : "none";
+    }
+
+    async function runCipherLab() {
+      const mode = document.getElementById("cipher-mode").value;
+      const input = document.getElementById("cipher-input").value;
       const shift = Number(document.getElementById("cipher-shift").value) || 0;
-      const normalized = ((shift % 26) + 26) % 26;
-      document.getElementById("cipher-output").textContent =
-        `Decoded (shift -${normalized}): ${shiftText(text, normalized)}`;
+      const out = document.getElementById("cipher-output");
+
+      try {
+        if (mode === "caesar-decode") {
+          out.textContent = `Caesar (-${shift}): ${shiftAlpha(input, -shift)}`;
+        } else if (mode === "caesar-encode") {
+          out.textContent = `Caesar (+${shift}): ${shiftAlpha(input, shift)}`;
+        } else if (mode === "rot13") {
+          out.textContent = `ROT13: ${shiftAlpha(input, 13)}`;
+        } else if (mode === "atbash") {
+          out.textContent = `Atbash: ${atbashAlpha(input)}`;
+        } else if (mode === "base64-encode") {
+          const bytes = new TextEncoder().encode(input);
+          const bin = Array.from(bytes, b => String.fromCharCode(b)).join("");
+          out.textContent = `Base64: ${btoa(bin)}`;
+        } else if (mode === "base64-decode") {
+          const bin = atob(input.trim());
+          const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+          out.textContent = `Decoded: ${new TextDecoder().decode(bytes)}`;
+        } else if (mode === "hex-encode") {
+          out.textContent = `Hex: ${hexEncode(input)}`;
+        } else if (mode === "hex-decode") {
+          out.textContent = `Decoded: ${hexDecode(input)}`;
+        } else if (mode === "sha256") {
+          const digest = await shaDigest("SHA-256", input);
+          out.textContent = `SHA-256: ${digest}`;
+        } else if (mode === "sha1") {
+          const digest = await shaDigest("SHA-1", input);
+          out.textContent = `SHA-1: ${digest}`;
+        }
+      } catch (err) {
+        out.textContent = `Error: ${err.message || "Could not process input."}`;
+      }
     }
 
     function cycleSampleCipher() {
       sampleIndex = (sampleIndex + 1) % sampleCiphers.length;
-      const sample = sampleCiphers[sampleIndex];
-      document.getElementById("cipher-input").value = sample.text;
-      document.getElementById("cipher-shift").value = sample.shift;
-      decodeCipher();
+      const s = sampleCiphers[sampleIndex];
+      document.getElementById("cipher-mode").value = s.mode;
+      document.getElementById("cipher-input").value = s.text;
+      document.getElementById("cipher-shift").value = s.shift;
+      syncCipherControls();
+      runCipherLab();
     }
 
+    // 3. 100-Word Crypto Scramble
     const scrambleBank = [
-      { scrambled: "E E D S", answer: "seed", hint: "Starting point for a wallet backup." },
-      { scrambled: "R E H C I P", answer: "cipher", hint: "A method for encoding or decoding text." },
-      { scrambled: "N O L I D E N D A", answer: "dandelion", hint: "Asset #214 flower emblem." },
-      { scrambled: "P E E W S", answer: "sweep", hint: "Moving prize funds to a fresh personal wallet." }
+      ["seed", "Backup phrase starting point"],
+      ["cipher", "Encoding or decoding method"],
+      ["dandelion", "Beam confidential asset #214"],
+      ["sweep", "Moving prize funds to a fresh wallet"],
+      ["wallet", "Key and balance manager"],
+      ["block", "Confirmed transaction batch"],
+      ["asset", "Token or confidential balance"],
+      ["hash", "Fixed-length cryptographic digest"],
+      ["nonce", "Number used once"],
+      ["ledger", "Shared transaction record"],
+      ["node", "Network peer running protocol rules"],
+      ["mining", "Proof-of-work block production"],
+      ["mimblewimble", "Privacy protocol behind Beam"],
+      ["kernel", "Transaction proof element"],
+      ["utxo", "Unspent transaction output"],
+      ["entropy", "Randomness for key generation"],
+      ["mnemonic", "Human-readable seed words"],
+      ["private", "Spending key visibility"],
+      ["public", "Shareable identifier"],
+      ["address", "Destination for receiving funds"],
+      ["signature", "Cryptographic approval"],
+      ["multisig", "Multi-key authorization"],
+      ["cold", "Offline storage posture"],
+      ["hot", "Internet-connected wallet"],
+      ["airgap", "Physically isolated signing"],
+      ["checksum", "Integrity verification value"],
+      ["merkle", "Tree structure for proofs"],
+      ["genesis", "First block in a chain"],
+      ["fork", "Protocol or history split"],
+      ["consensus", "Network agreement rules"],
+      ["difficulty", "Target work threshold"],
+      ["epoch", "Time or block interval"],
+      ["halving", "Scheduled reward cut"],
+      ["fee", "Transaction processing cost"],
+      ["mempool", "Pending transaction queue"],
+      ["confirmation", "Inclusion in subsequent blocks"],
+      ["finality", "Irreversibility guarantee"],
+      ["privacy", "Protection of transaction details"],
+      ["stealth", "One-time recipient addressing"],
+      ["ring", "Signer ambiguity group"],
+      ["rangeproof", "Hidden-amount validity proof"],
+      ["pedersen", "Homomorphic commitment scheme"],
+      ["commit", "Binding cryptographic lock"],
+      ["verify", "Check proof validity"],
+      ["relay", "Propagate data across peers"],
+      ["gossip", "Peer-to-peer message spread"],
+      ["sync", "Catch up to chain tip"],
+      ["header", "Compact block metadata"],
+      ["orphan", "Disconnected candidate block"],
+      ["reorg", "Chain tip reorganization"],
+      ["equihash", "Memory-hard PoW family"],
+      ["shader", "Contract logic on Beam"],
+      ["escrow", "Conditional fund hold"],
+      ["atomic", "All-or-nothing swap"],
+      ["swap", "Cross-chain asset exchange"],
+      ["bridge", "Cross-network transfer rail"],
+      ["liquidity", "Available market depth"],
+      ["ticker", "Short asset symbol"],
+      ["supply", "Total issued units"],
+      ["mint", "Create new asset units"],
+      ["burn", "Permanently destroy units"],
+      ["treasury", "Reserve fund pool"],
+      ["audit", "Independent verification"],
+      ["开源", "Open-source software spirit"],
+      ["keypair", "Linked public and private keys"],
+      ["derivation", "Deterministic path calculation"],
+      ["passphrase", "Extra seed extension word"],
+      ["vault", "Time-locked or guarded storage"],
+      ["recovery", "Restoring from backup words"],
+      ["phishing", "Fake-site credential trap"],
+      ["spoofing", "Impersonating identity or data"],
+      ["replay", "Re-submitting valid message"],
+      ["script", "Programmable spending rules"],
+      ["opcode", "Low-level instruction"],
+      ["byte", "Eight-bit data unit"],
+      ["hexadecimal", "Base-16 representation"],
+      ["base58", "Checksummed text encoding"],
+      ["argon", "Memory-hard KDF"],
+      ["scrypt", "Key derivation algorithm"],
+      ["sha256", "256-bit hash standard"],
+      ["blake", "Fast cryptographic hash family"],
+      ["curve", "Elliptic math structure"],
+      ["secp", "Common elliptic curve family"],
+      ["schnorr", "Linear signature scheme"],
+      ["zkproof", "Zero-knowledge verification"],
+      ["witness", "Secret proof input"],
+      ["circuit", "Arithmetic proof graph"],
+      ["rollup", "Batched execution layer"],
+      ["channel", "Off-chain payment path"],
+      ["routing", "Forwarding over network hops"],
+      ["latency", "Network delay"],
+      ["throughput", "Transactions per second"],
+      ["quorum", "Minimum participant threshold"],
+      ["validator", "Attestation or block verifier"],
+      ["slashing", "Penalty for misbehavior"],
+      ["epochal", "Spanning multiple epochs"],
+      ["snapshot", "Point-in-time state archive"],
+      ["pruning", "Dropping old redundant data"],
+      ["testnet", "Experimental sandbox network"],
+      ["mainnet", "Live production network"]
     ];
+    // Fix #64 to ASCII "opensource" so single-word scramble stays clean
+    scrambleBank[63] = ["opensource", "Publicly auditable code model"];
+
     let scrambleIndex = 0;
+    let currentScrambled = "";
+
+    function shuffleWord(word) {
+      const arr = word.split("");
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      const joined = arr.join(" ").toUpperCase();
+      if (word.length > 1 && joined.replace(/\s+/g, "").toLowerCase() === word) {
+        return shuffleWord(word);
+      }
+      return joined;
+    }
 
     function renderScramble() {
-      const item = scrambleBank[scrambleIndex];
-      document.getElementById("scramble-word").textContent = item.scrambled;
-      document.getElementById("scramble-hint").textContent = `Hint: ${item.hint}`;
+      const [answer, hint] = scrambleBank[scrambleIndex];
+      currentScrambled = shuffleWord(answer);
+      document.getElementById("scramble-word").textContent = currentScrambled;
+      document.getElementById("scramble-hint").textContent = `Hint: ${hint} (${answer.length} letters)`;
       document.getElementById("scramble-guess").value = "";
       document.getElementById("scramble-status").textContent =
         `Word ${scrambleIndex + 1} of ${scrambleBank.length}`;
@@ -381,21 +599,35 @@
 
     function checkScramble() {
       const guess = document.getElementById("scramble-guess").value.trim().toLowerCase();
-      const target = scrambleBank[scrambleIndex].answer;
+      const [answer] = scrambleBank[scrambleIndex];
       const status = document.getElementById("scramble-status");
       if (!guess) {
         status.textContent = "Type a word first.";
-      } else if (guess === target) {
-        status.textContent = `Correct! "${target}" — hit Next Word for another.`;
+      } else if (guess === answer) {
+        status.textContent = `Correct! "${answer}" — hit Next Word for another.`;
       } else {
-        status.textContent = `Not quite — try another rearrangement.`;
+        status.textContent = "Not quite — try another rearrangement.";
       }
+    }
+
+    function reshuffleCurrent() {
+      const [answer] = scrambleBank[scrambleIndex];
+      currentScrambled = shuffleWord(answer);
+      document.getElementById("scramble-word").textContent = currentScrambled;
     }
 
     function nextScramble() {
       scrambleIndex = (scrambleIndex + 1) % scrambleBank.length;
       renderScramble();
     }
+
+    function randomScramble() {
+      scrambleIndex = Math.floor(Math.random() * scrambleBank.length);
+      renderScramble();
+    }
+
+    syncCipherControls();
+    renderScramble();
   </script>
 </body>
 </html>
