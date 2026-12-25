@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Round 2 — Holiday Tree Hunt | Dandelion (DAND)</title>
+  <link rel="icon" href="1000007588.png" />
+  <style>
+    :root {
+      --bg: #071612;
+      --card: #0e261f;
+      --border: #235243;
+      --text: #f3f9f6;
+      --muted: #b7d2c7;
+      --gold: #ffd166;
+      --red: #ef476f;
+      --accent-dim: rgba(255, 209, 102, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(239, 71, 111, 0.16), transparent 42%),
+        radial-gradient(circle at top, #133b2e 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2.5px 2.5px at 34% 62%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(2px 2px at 68% 28%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(3px 3px at 85% 74%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 52% 88%, rgba(255,255,255,0.35), transparent);
+      z-index: 0;
+    }
+    .container, footer { position: relative; z-index: 1; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold); }
+    .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.95rem; }
+
+    header { text-align: center; padding: 2.5rem 0 1.5rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--accent-dim);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.45rem; }
+    .subtitle { color: var(--muted); max-width: 660px; margin: 0 auto; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+    .stat {
+      background: rgba(7, 22, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-value { font-size: 1.1rem; font-weight: 700; margin-top: 0.2rem; color: var(--gold); }
+
+    .tree-stage { position: relative; padding: 1.5rem 0.5rem 2rem; }
+    .tree-star {
+      text-align: center;
+      font-size: 2.6rem;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(255, 209, 102, 0.85);
+      line-height: 1;
+      margin-bottom: 0.85rem;
+    }
+    .tree-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .tree-row {
+      display: grid;
+      gap: 0.65rem;
+      width: 100%;
+    }
+    .row-1 { max-width: 280px; grid-template-columns: 1fr; }
+    .row-2 { max-width: 540px; grid-template-columns: repeat(2, 1fr); }
+    .row-3 { max-width: 760px; grid-template-columns: repeat(3, 1fr); }
+    .row-4 { max-width: 920px; grid-template-columns: repeat(4, 1fr); }
+    .row-trunk { max-width: 360px; grid-template-columns: repeat(2, 1fr); margin-top: 0.35rem; }
+
+    .ornament {
+      background: rgba(7, 22, 18, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      text-align: center;
+    }
+    .ornament strong {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+    .ornament .clue { font-size: 0.9rem; color: var(--text); }
+    .ornament .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .trunk-box {
+      border-color: rgba(255, 209, 102, 0.55);
+      background: rgba(58, 34, 16, 0.65);
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .key-item {
+      background: rgba(7, 22, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.9rem;
+    }
+    .key-item strong { color: var(--gold); }
+    .key-item span { color: var(--muted); }
+
+    .notice {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(255, 209, 102, 0.08);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 720px) {
+      .row-3, .row-4 { max-width: 100%; grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .row-2, .row-3, .row-4, .row-trunk { grid-template-columns: 1fr; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="container">
+    <nav>
+      <a class="brand" href="index.html">
+        <img src="1000007588.png" alt="DAND icon" />
+        <span>Dandelion (DAND)</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Round 1</a>
+        <a href="round2.html">Round 2 (Xmas)</a>
+        <a href="puzzles.html">Puzzles &amp; Games</a>
+        <a href="learn.html">Learn Crypto</a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="badge">Holiday Edition · Confidential Asset #214</div>
+      <h1>Round 2 — Holiday Tree Hunt</h1>
+      <p class="subtitle">
+        An easy Christmas-tree hunt. The ornaments are shuffled—use the Number Key below to place each solved word into slots 1–12.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Prize Pool</div>
+          <div class="stat-value">1,000 BEAM + 4,000 DAND</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Difficulty</div>
+          <div class="stat-value">Easy (1 / 5 ★)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Order</div>
+          <div class="stat-value">Shuffled Tree + Key</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Theme</div>
+          <div class="stat-value">🎄 Pine, Gold &amp; Crimson</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card tree-stage">
+      <div class="tree-star" aria-label="Star on top of the tree">★</div>
+
+      <div class="tree-rows">
+        <!-- Row 1: Ornament A (#5 flock) -->
+        <div class="tree-row row-1">
+          <div class="ornament">
+            <strong>Ornament A</strong>
+            <div class="clue">A group of birds flying together</div>
+            <div class="hint">Starts with F · 5 letters</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Ornament B (#9 bullet), Ornament C (#1 below) -->
+        <div class="tree-row row-2">
+          <div class="ornament">
+            <strong>Ornament B</strong>
+            <div class="clue">A small list marker—or projectile</div>
+            <div class="hint">Starts with B · 6 letters</div>
+          </div>
+          <div class="ornament">
+            <strong>Ornament C</strong>
+            <div class="clue">Underneath or lower in position</div>
+            <div class="hint">Starts with B · 5 letters</div>
+          </div>
+        </div>
+
+        <!-- Row 3: Ornament D (#11 empower), Ornament E (#3 essay), Ornament F (#7 spin) -->
+        <div class="tree-row row-3">
+          <div class="ornament">
+            <strong>Ornament D</strong>
+            <div class="clue">Give strength, authority, or confidence</div>
+            <div class="hint">Starts with E · 7 letters</div>
+          </div>
+          <div class="ornament">
+            <strong>Ornament E</strong>
+            <div class="clue">A short written composition</div>
+            <div class="hint">Starts with E · 5 letters</div>
+          </div>
+          <div class="ornament">
+            <strong>Ornament F</strong>
+            <div class="clue">Turn rapidly around a center</div>
+            <div class="hint">Starts with S · 4 letters</div>
+          </div>
+        </div>
+
+        <!-- Row 4: Ornament G (#12 buzz), Ornament H (#4 math), Ornament I (#8 danger), Ornament J (#2 luxury) -->
+        <div class="tree-row row-4">
+          <div class="ornament">
+            <strong>Ornament G</strong>
+            <div class="clue">A low hum or holiday excitement</div>
+            <div class="hint">Starts with B · 4 letters</div>
+          </div>
+          <div class="ornament">
+            <strong>Ornament H</strong>
+            <div class="clue">Numbers, equations &amp; geometry</div>
+            <div class="hint">Starts with M · 4 letters</div>
+          </div>
+          <div class="ornament">
+            <strong>Ornament I</strong>
+            <div class="clue">Risk, hazard, or warning sign</div>
+            <div class="hint">Starts with D · 6 letters</div>
+          </div>
+          <div class="ornament">
+            <strong>Ornament J</strong>
+            <div class="clue">High-end comfort &amp; VIP living</div>
+            <div class="hint">Starts with L · 6 letters</div>
+          </div>
+        </div>
+
+        <!-- Trunk: Ornament K (#6 swear), Ornament L (#10 young) -->
+        <div class="tree-row row-trunk">
+          <div class="ornament trunk-box">
+            <strong>Trunk K</strong>
+            <div class="clue">To take a solemn oath (or curse)</div>
+            <div class="hint">Starts with S · 5 letters</div>
+          </div>
+          <div class="ornament trunk-box">
+            <strong>Trunk L</strong>
+            <div class="clue">Early in life; not old</div>
+            <div class="hint">Starts with Y · 5 letters</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Number Key (Tree → Seed Slot)</h2>
+        <span class="badge">1 → 12 Order</span>
+      </div>
+      <div class="key-grid">
+        <div class="key-item"><strong>Ornament C</strong> <span>→ Seed #1</span></div>
+        <div class="key-item"><strong>Ornament J</strong> <span>→ Seed #2</span></div>
+        <div class="key-item"><strong>Ornament E</strong> <span>→ Seed #3</span></div>
+        <div class="key-item"><strong>Ornament H</strong> <span>→ Seed #4</span></div>
+        <div class="key-item"><strong>Ornament A</strong> <span>→ Seed #5</span></div>
+        <div class="key-item"><strong>Trunk K</strong> <span>→ Seed #6</span></div>
+        <div class="key-item"><strong>Ornament F</strong> <span>→ Seed #7</span></div>
+        <div class="key-item"><strong>Ornament I</strong> <span>→ Seed #8</span></div>
+        <div class="key-item"><strong>Ornament B</strong> <span>→ Seed #9</span></div>
+        <div class="key-item"><strong>Trunk L</strong> <span>→ Seed #10</span></div>
+        <div class="key-item"><strong>Ornament D</strong> <span>→ Seed #11</span></div>
+        <div class="key-item"><strong>Ornament G</strong> <span>→ Seed #12</span></div>
+      </div>
+
+      <div class="notice">
+        <strong>How to Claim:</strong> Map Ornaments A–L using the key above, open <a href="https://beam.mw/downloads" target="_blank" rel="noopener">Beam Wallet</a> → <strong>Restore Wallet</strong>, enter the 12 lowercase words in order, and sweep the funds to your own wallet.
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Dandelion (DAND) · Round 2 Holiday Hunt · <a href="index.html">Round 1</a> · <a href="puzzles.html">Puzzles &amp; Games</a> · <a href="learn.html">Learn Crypto</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
