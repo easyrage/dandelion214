@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cipher Lab &amp; Crossword — Dandelion (DAND)</title>
+  <link rel="icon" href="1000007588.png" />
+  <style>
+    :root {
+      --bg: #070d16; --surface: #0e1a2b; --surface-2: #091220;
+      --line: rgba(126, 214, 223, 0.22); --text: #eef6fb; --muted: #9cb3c9;
+      --gold: #f5c451; --cyan: #57d6e6; --ok: #5be3a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.94rem; }
+    header { padding: 1.8rem 0 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.35rem; }
+    .sub { color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.14);
+      border-radius: 16px;
+      padding: 1.4rem;
+      margin-bottom: 1.2rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      border-color: #ffe082;
+      box-shadow: 0 0 30px rgba(245, 196, 81, 0.24);
+    }
+
+    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .badge {
+      font-size: 0.75rem; font-weight: 700; color: var(--gold);
+      background: rgba(245, 196, 81, 0.14); border: 1px solid rgba(245, 196, 81, 0.35);
+      padding: 0.2rem 0.6rem; border-radius: 999px;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 0.65rem; }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+    textarea, input[type="text"], select.pack-select {
+      width: 100%; padding: 0.7rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem;
+    }
+    select.pack-select { width: auto; min-width: 210px; padding: 0.5rem 0.75rem; }
+    textarea { min-height: 105px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; align-items: center; }
+    .btn {
+      padding: 0.55rem 0.95rem; border-radius: 10px; border: none; font-weight: 700;
+      cursor: pointer; background: var(--cyan); color: #06151d; font-size: 0.88rem;
+    }
+    .btn.gold { background: var(--gold); color: #161105; }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+    .status { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+    .morse-visual {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+      min-height: 40px; margin-top: 0.75rem; padding: 0.55rem 0.75rem;
+      border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .morse-chip {
+      padding: 0.2rem 0.45rem; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem;
+      background: rgba(87, 214, 230, 0.12); color: var(--cyan); border: 1px solid rgba(87, 214, 230, 0.25);
+    }
+    .morse-chip.active {
+      background: var(--gold); color: #161105; border-color: var(--gold); transform: scale(1.08);
+    }
+    .morse-sep { color: var(--muted); font-weight: 700; padding: 0 0.15rem; }
+
+    .hash-controls { display: grid; grid-template-columns: 2fr 1fr auto; gap: 0.65rem; margin-top: 0.5rem; }
+    @media (max-width: 720px) { .hash-controls { grid-template-columns: 1fr; } }
+    .hash-list { margin-top: 0.9rem; border-top: 1px solid var(--line); }
+    .hash-row { padding: 0.75rem 0.25rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .hash-row:hover { background: rgba(245, 196, 81, 0.06); }
+    .hash-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+    .hash-name { font-weight: 800; font-style: italic; color: var(--text); font-size: 0.95rem; }
+    .hash-tag { font-size: 0.72rem; color: var(--gold); }
+    .hash-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; color: var(--cyan); word-break: break-all; }
+    .hash-val.muted-note { color: var(--muted); font-style: italic; }
+
+    .cw-layout { display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; align-items: start; margin-top: 0.75rem; }
+    @media (max-width: 860px) { .cw-layout { grid-template-columns: 1fr; } }
+    .cw-grid { display: grid; grid-template-columns: repeat(10, 38px); gap: 3px; }
+    @media (max-width: 520px) { .cw-grid { grid-template-columns: repeat(10, 29px); gap: 2px; } }
+    .cw-cell {
+      position: relative; height: 38px; border-radius: 5px;
+      border: 1px solid var(--line); background: var(--surface-2);
+    }
+    @media (max-width: 520px) { .cw-cell { height: 29px; } }
+    .cw-cell.block { background: #04080f; border-color: transparent; }
+    .cw-cell input {
+      width: 100%; height: 100%; border: none; background: transparent; color: var(--text);
+      text-align: center; font-weight: 800; font-size: 0.92rem; text-transform: uppercase;
+    }
+    .cw-num { position: absolute; left: 2px; top: 1px; font-size: 0.58rem; color: var(--gold); font-weight: 700; pointer-events: none; }
+    .clues { display: grid; gap: 0.75rem; }
+    .clue-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem; }
+    .clue-box h3 { font-size: 0.95rem; color: var(--gold); margin-bottom: 0.4rem; }
+    .clue-box li { margin-left: 1.2rem; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="puzzles.html" style="font-weight:700; color:var(--text);">← Back to Puzzles Hub</a>
+      <div class="nav">
+        <a href="index.html">Signal Deck</a>
+        <a href="claims.html">Claim Log</a>
+        <a href="archive.html">History &amp; Replays</a>
+        <a href="learn.html">Keys Guide</a>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Cipher Lab, Two-Way Morse &amp; Crossword</h1>
+      <p class="sub">Inspect native Web Crypto hashes, hear &amp; see Morse signals, and rotate 10×10 crypto crosswords.</p>
+    </header>
+
+    <section class="card">
+      <div class="head">
+        <h2>Native Multi-Hash Inspector</h2>
+        <span class="badge">Double-Click Row to Copy</span>
+      </div>
+      <p class="sub">Enter text, numbers, or mixed characters to compute browser-native digests and HMAC-SHA-256 locally.</p>
+      <div class="hash-controls">
+        <input id="hash-input" type="text" autocomplete="off" placeholder="Type text, numbers, or mixed (e.g. Beam or 2027)..." oninput="computeAllHashes()" />
+        <input id="hmac-key" type="text" autocomplete="off" placeholder="HMAC key (default: dandelion-key)" oninput="computeAllHashes()" />
+        <button class="btn" type="button" onclick="computeAllHashes()">Hash</button>
+      </div>
+      <div class="hash-list" id="hash-list"></div>
+      <div class="status" id="hash-copy-status">Ready. Double-click any hash row to copy.</div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Two-Way Morse Translator</h2>
+        <span class="badge">Text ↔ Morse · Audio + Visual</span>
+      </div>
+      <p class="sub">Type a word on the left to convert to Morse, or paste dots/dashes on the right to decode back to text.</p>
+      <div class="two-col">
+        <div>
+          <label for="morse-text" style="display:block; color:var(--gold); font-size:0.82rem; font-weight:700; margin-bottom:0.3rem;">Plain Text</label>
+          <textarea id="morse-text" placeholder="Type e.g. Beam 2027" oninput="textToMorse()"></textarea>
+        </div>
+        <div>
+          <label for="morse-code" style="display:block; color:var(--cyan); font-size:0.82rem; font-weight:700; margin-bottom:0.3rem;">Morse Code (space = letter, / = word)</label>
+          <textarea id="morse-code" placeholder="-... . .- -- / ..--- ----- ..--- --..." oninput="morseToText()"></textarea>
+        </div>
+      </div>
+      <div class="morse-visual" id="morse-visual" aria-label="Morse signal visualizer"></div>
+      <div class="actions">
+        <button class="btn gold" type="button" onclick="playMorseAudio()">Play Morse Sound</button>
+        <button class="btn ghost" type="button" onclick="stopMorseAudio()">Stop Sound</button>
+        <button class="btn ghost" type="button" onclick="loadMorseSample()">Load Sample (Beam 2027)</button>
+        <button class="btn ghost" type="button" onclick="clearMorse()">Clear Both</button>
+      </div>
+      <div class="status" id="morse-status">Live two-way conversion active.</div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Cipher Crossword</h2>
+        <span class="badge" id="cw-badge">10×10 Grid · Pack 1 / 3</span>
+      </div>
+      <p class="sub" id="cw-subtitle">Pack 1: Signal Deck — Fill the grid with uppercase crypto terms.</p>
+      <div class="cw-layout">
+        <div class="cw-grid" id="cw-grid"></div>
+        <div class="clues">
+          <div class="clue-box">
+            <h3>Across</h3>
+            <ol id="cw-across"></ol>
+          </div>
+          <div class="clue-box">
+            <h3>Down</h3>
+            <ol id="cw-down"></ol>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <select class="pack-select" id="cw-pack" aria-label="Select crossword pack" onchange="renderCrosswordPack(Number(this.value))">
+          <option value="0">Pack 1: Signal Deck</option>
+          <option value="1">Pack 2: Mimblewimble</option>
+          <option value="2">Pack 3: Round 3 Prep</option>
+        </select>
+        <button class="btn gold" type="button" onclick="nextCrosswordPack()">Next Pack</button>
+        <button class="btn" type="button" onclick="checkCrossword()">Check Crossword</button>
+        <button class="btn ghost" type="button" onclick="clearCrossword()">Reset Grid</button>
+      </div>
+      <div class="status" id="cw-status">Enter letters into the white cells.</div>
+    </section>
+  </div>
+
+  <script>
+    const enc = new TextEncoder();
+    const toHex = (bytes) => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+
+    async function computeAllHashes() {
+      const text = document.getElementById("hash-input").value;
+      const keyText = document.getElementById("hmac-key").value || "dandelion-key";
+      const bytes = enc.encode(text);
+      const list = document.getElementById("hash-list");
+
+      if (!crypto?.subtle) {
+        list.innerHTML = `<div class="hash-row"><div class="hash-val muted-note">Web Crypto requires a local server (e.g. python -m http.server) or HTTPS.</div></div>`;
+        return;
+      }
+
+      const algos = ["SHA-1", "SHA-256", "SHA-384", "SHA-512"];
+      const digests = await Promise.all(
+        algos.map(async (alg) => {
+          const buf = await crypto.subtle.digest(alg, bytes);
+          return { name: alg, tag: "Native", val: toHex(new Uint8Array(buf)) };
+        })
+      );
+
+      const hmacKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(keyText),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const sig = await crypto.subtle.sign("HMAC", hmacKey, bytes);
+      digests.push({ name: "HMAC-SHA-256", tag: "Keyed", val: toHex(new Uint8Array(sig)) });
+
+      list.innerHTML = digests.map(r => `
+        <div class="hash-row" data-copy="${r.val}">
+          <div class="hash-meta">
+            <span class="hash-name">${r.name}</span>
+            <span class="hash-tag">${r.tag}</span>
+          </div>
+          <div class="hash-val">${r.val}</div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".hash-row").forEach(el => {
+        el.addEventListener("dblclick", async () => {
+          try {
+            await navigator.clipboard.writeText(el.dataset.copy);
+            document.getElementById("hash-copy-status").textContent = `Copied ${el.querySelector(".hash-name").textContent} digest.`;
+          } catch {
+            document.getElementById("hash-copy-status").textContent = "Clipboard blocked in offline mode.";
+          }
+        });
+      });
+    }
+    computeAllHashes();
+
+    const TO_MORSE = {
+      a:".-", b:"-...", c:"-.-.", d:"-..", e:".", f:"..-.", g:"--.", h:"....", i:"..",
+      j:".---", k:"-.-", l:".-..", m:"--", n:"-.", o:"---", p:".--.", q:"--.-", r:".-.",
+      s:"...", t:"-", u:"..-", v:"...-", w:".--", x:"-..-", y:"-.--", z:"--..",
+      "0":"-----", "1":".----", "2":"..---", "3":"...--", "4":"....-", "5":".....",
+      "6":"-....", "7":"--...", "8":"---..", "9":"----."
+    };
+    const FROM_MORSE = Object.fromEntries(Object.entries(TO_MORSE).map(([k, v]) => [v, k]));
+    let syncing = false;
+    let audioCtx = null;
+    let playToken = 0;
+
+    function renderMorseVisual(code) {
+      const vis = document.getElementById("morse-visual");
+      const tokens = code.trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) {
+        vis.innerHTML = `<span class="morse-sep">No Morse signal yet.</span>`;
+        return;
+      }
+      vis.innerHTML = tokens.map((tok, i) => {
+        if (tok === "/") return `<span class="morse-sep">/</span>`;
+        return `<span class="morse-chip" data-idx="${i}">${tok}</span>`;
+      }).join("");
+    }
+
+    function textToMorse() {
+      if (syncing) return; syncing = true;
+      const words = document.getElementById("morse-text").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const code = words.map(w => [...w].map(ch => TO_MORSE[ch] || "?").join(" ")).join(" / ");
+      document.getElementById("morse-code").value = code;
+      renderMorseVisual(code);
+      document.getElementById("morse-status").textContent = "Converted text → Morse.";
+      syncing = false;
+    }
+
+    function morseToText() {
+      if (syncing) return; syncing = true;
+      const raw = document.getElementById("morse-code").value.trim();
+      if (!raw) {
+        document.getElementById("morse-text").value = "";
+        renderMorseVisual("");
+        syncing = false;
+        return;
+      }
+      const text = raw.split(/\s*\/\s*/).map(w => w.trim().split(/\s+/).map(s => FROM_MORSE[s] || "?").join("")).join(" ");
+      document.getElementById("morse-text").value = text;
+      renderMorseVisual(raw);
+      document.getElementById("morse-status").textContent = "Converted Morse → text.";
+      syncing = false;
+    }
+
+    function loadMorseSample() {
+      document.getElementById("morse-text").value = "Beam 2027";
+      textToMorse();
+    }
+
+    function clearMorse() {
+      stopMorseAudio();
+      document.getElementById("morse-text").value = "";
+      document.getElementById("morse-code").value = "";
+      renderMorseVisual("");
+      document.getElementById("morse-status").textContent = "Cleared.";
+    }
+
+    function stopMorseAudio() {
+      playToken++;
+      document.querySelectorAll(".morse-chip.active").forEach(c => c.classList.remove("active"));
+      document.getElementById("morse-status").textContent = "Audio stopped.";
+    }
+
+    async function playMorseAudio() {
+      const code = document.getElementById("morse-code").value.trim();
+      if (!code) return;
+      stopMorseAudio();
+      const myToken = playToken;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        document.getElementById("morse-status").textContent = "Web Audio not supported in this browser.";
+        return;
+      }
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      const tokens = code.split(/\s+/).filter(Boolean);
+      const chips = [...document.querySelectorAll(".morse-chip")];
+      let chipCursor = 0;
+      const dotSec = 0.085;
+
+      document.getElementById("morse-status").textContent = "Playing Morse signal...";
+
+      for (const tok of tokens) {
+        if (myToken !== playToken) return;
+        if (tok === "/") {
+          await new Promise(r => setTimeout(r, dotSec * 5 * 1000));
+          continue;
+        }
+        const chip = chips[chipCursor++];
+        if (chip) chip.classList.add("active");
+
+        for (const sym of tok) {
+          if (myToken !== playToken) return;
+          const dur = sym === "-" ? dotSec * 3 : dotSec;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 680;
+          gain.gain.value = 0.12;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          await new Promise(r => setTimeout(r, dur * 1000));
+          osc.stop();
+          await new Promise(r => setTimeout(r, dotSec * 1000));
+        }
+
+        if (chip) chip.classList.remove("active");
+        await new Promise(r => setTimeout(r, dotSec * 2 * 1000));
+      }
+
+      if (myToken === playToken) {
+        document.getElementById("morse-status").textContent = "Finished playing Morse signal.";
+      }
+    }
+
+    const CROSSWORD_PACKS = [
+      {
+        title: "Pack 1: Signal Deck",
+        across: [
+          "<strong>1 Across:</strong> Privacy coin behind Confidential Assets (4 letters)",
+          "<strong>4 Across:</strong> One-way cryptographic digest output (4 letters)",
+          "<strong>6 Across:</strong> Recovery phrase building block (4 letters)",
+          "<strong>8 Across:</strong> Network participant in a peer-to-peer mesh (4 letters)"
+        ],
+        down: [
+          "<strong>1 Down:</strong> Linked batch of transactions on a chain (5 letters)",
+          "<strong>2 Down:</strong> Unspent transaction output acronym (4 letters)",
+          "<strong>3 Down:</strong> Secret used to sign or unlock (3 letters)",
+          "<strong>5 Down:</strong> Asset #214 ticker symbol (4 letters)"
+        ],
+        cells: {
+          "1,0": { ch: "B", num: "1" }, "1,1": { ch: "E" }, "1,2": { ch: "A" }, "1,3": { ch: "M" },
+          "2,0": { ch: "L" }, "3,0": { ch: "O" }, "4,0": { ch: "C" }, "5,0": { ch: "K" },
+          "2,3": { ch: "T" }, "3,3": { ch: "X" }, "4,3": { ch: "O" },
+          "2,6": { ch: "K", num: "3" }, "3,6": { ch: "E" }, "4,6": { ch: "Y" },
+          "4,4": { ch: "A" }, "4,5": { ch: "S" },
+          "4,8": { ch: "D", num: "5" }, "5,8": { ch: "A" }, "6,8": { ch: "N" }, "7,8": { ch: "D" },
+          "6,1": { ch: "S", num: "6" }, "6,2": { ch: "E" }, "6,3": { ch: "E" }, "6,4": { ch: "D" },
+          "8,5": { ch: "N", num: "8" }, "8,6": { ch: "O" }, "8,7": { ch: "D" }, "8,8": { ch: "E" }
+        }
+      },
+      {
+        title: "Pack 2: Mimblewimble",
+        across: [
+          "<strong>1 Across:</strong> Transaction proof anchor in Beam (6 letters)",
+          "<strong>4 Across:</strong> Single-use number in a hash (5 letters)",
+          "<strong>6 Across:</strong> Relay stage before fluff (4 letters)",
+          "<strong>8 Across:</strong> Zero-knowledge shorthand (2 letters)"
+        ],
+        down: [
+          "<strong>1 Down:</strong> Proof of balance bounds (10 letters)",
+          "<strong>2 Down:</strong> Check or validate a digest (6 letters)",
+          "<strong>3 Down:</strong> Broadcast path after stem (5 letters)",
+          "<strong>5 Down:</strong> Move funds to a fresh wallet (5 letters)"
+        ],
+        cells: {
+          "1,1": { ch: "K", num: "1" }, "1,2": { ch: "E" }, "1,3": { ch: "R" }, "1,4": { ch: "N" }, "1,5": { ch: "E" }, "1,6": { ch: "L" },
+          "2,1": { ch: "A" }, "3,1": { ch: "N" }, "4,1": { ch: "G" }, "5,1": { ch: "E" }, "6,1": { ch: "P" }, "7,1": { ch: "R" }, "8,1": { ch: "O" }, "9,1": { ch: "O" }, "9,2": { ch: "F" },
+          "1,4": { ch: "N" },
+          "3,3": { ch: "N", num: "4" }, "3,4": { ch: "O" }, "3,5": { ch: "N" }, "3,6": { ch: "C" }, "3,7": { ch: "E" },
+          "3,5": { ch: "V" }, "4,5": { ch: "E" }, "5,5": { ch: "R" }, "6,5": { ch: "I" }, "7,5": { ch: "F" }, "8,5": { ch: "Y" },
+          "2,8": { ch: "F", num: "3" }, "3,8": { ch: "L" }, "4,8": { ch: "U" }, "5,8": { ch: "F" }, "6,8": { ch: "F" },
+          "5,2": { ch: "S", num: "6" }, "5,3": { ch: "T" }, "5,4": { ch: "E" }, "5,5": { ch: "M" },
+          "5,7": { ch: "S", num: "5" }, "6,7": { ch: "W" }, "7,7": { ch: "E" }, "8,7": { ch: "E" }, "9,7": { ch: "P" },
+          "8,3": { ch: "Z", num: "8" }, "8,4": { ch: "K" }
+        }
+      },
+      {
+        title: "Pack 3: Round 3 Prep",
+        across: [
+          "<strong>1 Across:</strong> Base-16 representation (3 letters)",
+          "<strong>4 Across:</strong> Cryptographic transformation (6 letters)",
+          "<strong>6 Across:</strong> Network processing charge (3 letters)",
+          "<strong>8 Across:</strong> Final ledger record (6 letters)"
+        ],
+        down: [
+          "<strong>1 Down:</strong> Randomness source for keys (7 letters)",
+          "<strong>2 Down:</strong> Asset token identifier (5 letters)",
+          "<strong>3 Down:</strong> Cross-chain exchange type (6 letters)",
+          "<strong>5 Down:</strong> Chain block counter (6 letters)"
+        ],
+        cells: {
+          "1,1": { ch: "H", num: "1" }, "1,2": { ch: "E" }, "1,3": { ch: "X" },
+          "2,1": { ch: "N" }, "3,1": { ch: "T" }, "4,1": { ch: "R" }, "5,1": { ch: "O" }, "6,1": { ch: "P" }, "7,1": { ch: "Y" },
+          "1,3": { ch: "A" }, "2,3": { ch: "S" }, "3,3": { ch: "S" }, "4,3": { ch: "E" }, "5,3": { ch: "T" },
+          "3,2": { ch: "C", num: "4" }, "3,3": { ch: "I" }, "3,4": { ch: "P" }, "3,5": { ch: "H" }, "3,6": { ch: "E" }, "3,7": { ch: "R" },
+          "2,6": { ch: "A", num: "3" }, "3,6": { ch: "T" }, "4,6": { ch: "O" }, "5,6": { ch: "M" }, "6,6": { ch: "I" }, "7,6": { ch: "C" },
+          "4,9": { ch: "H", num: "5" }, "5,9": { ch: "E" }, "6,9": { ch: "I" }, "7,9": { ch: "G" }, "8,9": { ch: "H" }, "9,9": { ch: "T" },
+          "6,4": { ch: "F", num: "6" }, "6,5": { ch: "E" }, "6,6": { ch: "E" },
+          "8,2": { ch: "L", num: "8" }, "8,3": { ch: "E" }, "8,4": { ch: "D" }, "8,5": { ch: "G" }, "8,6": { ch: "E" }, "8,7": { ch: "R" }
+        }
+      }
+    ];
+
+    let activePackIdx = 0;
+    const cwGrid = document.getElementById("cw-grid");
+
+    function renderCrosswordPack(idx) {
+      activePackIdx = (idx + CROSSWORD_PACKS.length) % CROSSWORD_PACKS.length;
+      const pack = CROSSWORD_PACKS[activePackIdx];
+      document.getElementById("cw-pack").value = String(activePackIdx);
+      document.getElementById("cw-badge").textContent = `10×10 Grid · Pack ${activePackIdx + 1} / ${CROSSWORD_PACKS.length}`;
+      document.getElementById("cw-subtitle").textContent = `${pack.title} — Fill the grid with uppercase crypto terms.`;
+      document.getElementById("cw-across").innerHTML = pack.across.map(c => `<li>${c}</li>`).join("");
+      document.getElementById("cw-down").innerHTML = pack.down.map(c => `<li>${c}</li>`).join("");
+
+      cwGrid.innerHTML = "";
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const cell = document.createElement("div");
+          const entry = pack.cells[`${r},${c}`];
+          if (!entry) {
+            cell.className = "cw-cell block";
+          } else {
+            cell.className = "cw-cell";
+            const numHtml = entry.num ? `<span class="cw-num">${entry.num}</span>` : "";
+            cell.innerHTML = `${numHtml}<input maxlength="1" data-key="${r},${c}" oninput="this.value=this.value.toUpperCase()" />`;
+          }
+          cwGrid.appendChild(cell);
+        }
+      }
+      document.getElementById("cw-status").textContent = `Loaded ${pack.title}.`;
+    }
+
+    function nextCrosswordPack() {
+      renderCrosswordPack(activePackIdx + 1);
+    }
+
+    function checkCrossword() {
+      const solution = CROSSWORD_PACKS[activePackIdx].cells;
+      let correct = 0;
+      const total = Object.keys(solution).length;
+      document.querySelectorAll("#cw-grid input").forEach(inp => {
+        const ok = inp.value.trim().toUpperCase() === solution[inp.dataset.key].ch;
+        if (ok) correct++;
+        inp.parentElement.style.borderColor = ok ? "var(--ok)" : "var(--line)";
+      });
+      document.getElementById("cw-status").textContent = `${correct} / ${total} letters correct.`;
+    }
+
+    function clearCrossword() {
+      document.querySelectorAll("#cw-grid input").forEach(inp => {
+        inp.value = "";
+        inp.parentElement.style.borderColor = "var(--line)";
+      });
+      document.getElementById("cw-status").textContent = "Grid reset.";
+    }
+
+    renderCrosswordPack(0);
+  </script>
+</body>
+</html>

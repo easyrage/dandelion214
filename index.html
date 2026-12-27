@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg: #070d16;
-      --surface: rgba(15, 27, 43, 0.86);
+      --surface: rgba(15, 27, 43, 0.88);
       --surface-2: #0c1826;
       --line: rgba(126, 214, 223, 0.22);
       --text: #eef6fb;
@@ -16,6 +16,24 @@
       --gold: #f5c451;
       --cyan: #57d6e6;
       --ok: #5be3a5;
+    }
+    body[data-theme="pine"] {
+      --bg: #071612;
+      --surface: rgba(14, 38, 31, 0.9);
+      --surface-2: #0a1d17;
+      --line: rgba(255, 209, 102, 0.28);
+      --cyan: #ef476f;
+      --gold: #ffd166;
+    }
+    body[data-theme="contrast"] {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --surface-2: #141414;
+      --line: #ffffff;
+      --text: #ffffff;
+      --muted: #d4d4d4;
+      --gold: #ffe66d;
+      --cyan: #72efdd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -32,183 +50,296 @@
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Seamless scrolling top ticker */
-    .ticker {
+    /* Top-left slide-out menu */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58);
+      z-index: 40; display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 260px;
+      background: var(--surface-2); border-right: 1px solid var(--line);
+      padding: 1.25rem; z-index: 50; transform: translateX(-100%);
+      transition: transform 0.22s ease; display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .drawer a {
+      padding: 0.55rem 0.7rem; border-radius: 10px; color: var(--text); font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .drawer a:hover { border-color: var(--line); background: var(--surface); text-decoration: none; }
+
+    .ticker-bar {
+      display: flex; align-items: center; gap: 0.5rem;
       background: linear-gradient(90deg, rgba(245, 196, 81, 0.18), rgba(87, 214, 230, 0.18));
       border-bottom: 1px solid var(--line);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 0.5rem 0;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--gold);
+      padding: 0.45rem 0.75rem;
     }
-    .ticker-track {
-      display: inline-flex;
-      width: max-content;
-      animation: ticker-scroll 34s linear infinite;
+    .ticker {
+      flex: 1; min-width: 0; overflow: hidden; white-space: nowrap;
+      font-size: 0.86rem; font-weight: 600; color: var(--gold);
     }
-    .ticker:hover .ticker-track { animation-play-state: paused; }
-    .ticker-copy {
-      display: inline-flex;
-      gap: 3rem;
-      padding-right: 3rem;
-    }
+    .ticker-track { display: inline-flex; width: max-content; animation: ticker-scroll 34s linear infinite; }
+    .ticker.paused .ticker-track { animation-play-state: paused; }
+    .ticker-copy { display: inline-flex; gap: 3rem; padding-right: 3rem; }
     @keyframes ticker-scroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+    .mini-btn, select.mini-select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 0.28rem 0.58rem; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
 
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 3rem; }
-
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 0.85rem; padding: 1.15rem 0;
       border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 700; color: var(--text); }
-    .brand img { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--gold); }
-    .topbar-right { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-    .nav { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: 0.95rem; }
+    .brand-group { display: flex; align-items: center; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; margin-left: 0.55rem; font-weight: 700; font-size: 1.06rem; color: var(--text); }
+    .brand img { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--gold); object-fit: cover; }
+    .topbar-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
-    /* Small BEAM price box in the corner */
+    .beam-wrap { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0.12rem; }
     .beam-box {
       display: inline-flex; align-items: center; gap: 0.45rem;
       padding: 0.34rem 0.72rem; border-radius: 999px;
       background: var(--surface-2); border: 1px solid var(--line);
-      font-size: 0.82rem; font-weight: 700; color: var(--text);
+      font-size: 0.82rem; font-weight: 700;
     }
-    .beam-dot {
-      width: 7px; height: 7px; border-radius: 999px;
-      background: var(--ok); box-shadow: 0 0 8px var(--ok);
-    }
+    .beam-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
     .beam-val { color: var(--gold); }
+    .beam-ref { font-size: 0.68rem; color: var(--muted); }
 
     .hero {
+      position: relative;
       display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 1.25rem;
-      margin-top: 1.75rem; align-items: stretch;
+      margin-top: 1.6rem; align-items: stretch;
     }
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 1.6rem;
-      backdrop-filter: blur(8px);
+      position: relative;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 1.5rem; overflow: hidden;
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-      padding: 0.28rem 0.7rem; border-radius: 999px;
+      display: inline-flex; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 0.28rem 0.7rem; border-radius: 999px;
       background: rgba(245, 196, 81, 0.14); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.35);
     }
-    h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.15; margin: 0.85rem 0 0.65rem; }
+    .pill.live {
+      background: rgba(91, 227, 165, 0.16); color: var(--ok); border-color: rgba(91, 227, 165, 0.45);
+    }
+    h1 { font-size: clamp(1.85rem, 3.5vw, 2.65rem); line-height: 1.15; margin: 0.8rem 0 0.6rem; }
     .lead { color: var(--muted); max-width: 56ch; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem; }
     .btn {
-      padding: 0.68rem 1.15rem; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
-      border: 1px solid transparent; display: inline-block;
+      padding: 0.65rem 1.1rem; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      border: 1px solid transparent; display: inline-block; cursor: pointer;
     }
     .btn:hover { text-decoration: none; opacity: 0.93; }
     .btn-gold { background: var(--gold); color: #161105; }
     .btn-cyan { background: var(--cyan); color: #06151d; }
     .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--line); }
 
-    .deck-side { display: flex; flex-direction: column; gap: 0.85rem; }
+    .burst-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; display: none; }
+    .burst-layer.active { display: block; }
+    .spark {
+      position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 3px;
+      opacity: 0; animation: spark-fall 2.6s ease-out infinite;
+    }
+    @keyframes spark-fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+      100% { transform: translateY(340px) rotate(240deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .spark { animation: none; display: none; } }
+
+    .deck-side { display: flex; flex-direction: column; gap: 0.8rem; }
     .deck-art {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
       padding: 1.1rem; text-align: center;
     }
     .deck-art img {
-      width: min(210px, 56vw);
-      height: min(210px, 56vw);
-      border-radius: 999px;
-      border: 2px solid rgba(245, 196, 81, 0.55);
-      box-shadow: 0 0 36px rgba(87, 214, 230, 0.25);
-      object-fit: cover;
+      width: min(244px, 64vw); height: min(244px, 64vw);
+      border-radius: 999px; border: 2px solid rgba(245, 196, 81, 0.55);
+      box-shadow: 0 0 36px rgba(87, 214, 230, 0.25); object-fit: cover;
     }
-    .deck-art span { margin-top: 0.6rem; font-size: 0.82rem; color: var(--muted); }
-    .deck-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+    .deck-art span { margin-top: 0.6rem; font-size: 0.84rem; color: var(--muted); }
+    .deck-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
     .metric {
       background: var(--surface-2); border: 1px solid var(--line);
-      border-radius: 14px; padding: 0.75rem 0.85rem;
+      border-radius: 14px; padding: 0.65rem 0.6rem; min-width: 0; overflow: hidden;
     }
-    .metric small { display: block; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; }
-    .metric strong { font-size: 0.95rem; color: var(--text); }
+    .metric small { display: block; color: var(--muted); font-size: 0.64rem; text-transform: uppercase; margin-bottom: 0.15rem; }
+    .metric strong {
+      display: block; font-size: 0.74rem; color: var(--gold);
+      font-variant-numeric: tabular-nums; line-height: 1.25; overflow-wrap: anywhere;
+    }
 
-    .bento {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem;
-      margin-top: 1.25rem;
+    .progress-wrap {
+      margin-top: 1rem; background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 0.75rem 0.9rem;
     }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.45rem; }
+    .progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.4s ease; }
+
+    details.teaser {
+      margin-top: 0.7rem; background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 0.7rem 0.9rem;
+    }
+    details.teaser summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--gold); }
+    details.teaser p { margin-top: 0.45rem; font-size: 0.88rem; color: var(--muted); }
+
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; margin-top: 1.2rem; }
     .span-2 { grid-column: span 2; }
-    h2 { font-size: 1.2rem; margin-bottom: 0.45rem; }
-    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
+    h2 { font-size: 1.18rem; margin-bottom: 0.4rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.85rem; }
 
-    .archive-list { display: grid; gap: 0.7rem; }
+    .signal-panel {
+      border-color: rgba(245, 196, 81, 0.5);
+      background: linear-gradient(160deg, rgba(245, 196, 81, 0.12), var(--surface) 48%);
+    }
+    .signal-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .signal-tag {
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #161105; background: var(--gold); padding: 0.22rem 0.6rem; border-radius: 999px;
+    }
+    .signal-count { font-size: 0.8rem; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .signal-quote {
+      font-size: 1.08rem; font-weight: 600; color: var(--text);
+      background: var(--surface-2); border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 0.95rem 1.05rem; margin: 0.55rem 0 0.9rem;
+    }
+    .signal-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    .archive-list { display: grid; gap: 0.65rem; }
     .archive-row {
       display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem;
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+      padding: 0.75rem 0.95rem; font-size: 0.92rem;
     }
-    .tag-done {
-      font-size: 0.75rem; font-weight: 700; color: var(--ok);
-      background: rgba(91, 227, 165, 0.12); border: 1px solid rgba(91, 227, 165, 0.35);
-      padding: 0.2rem 0.55rem; border-radius: 999px; white-space: nowrap;
+    .checklist { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.6rem; }
+    .checklist label { display: flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; color: var(--muted); cursor: pointer; }
+
+    .site-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
 
     @media (max-width: 820px) {
       .hero, .bento { grid-template-columns: 1fr; }
       .span-2 { grid-column: auto; }
+    }
+    @media (max-width: 640px) {
       .deck-meta { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
-  <div class="ticker" role="region" aria-label="Announcements">
-    <div class="ticker-track" id="ticker-track">
-      <div class="ticker-copy" data-ticker-copy>
-        <span>ROUND 3 COMING SOON — New Year Beam Confidential Asset #214 Hunt</span>
-        <span>Rounds 1 &amp; 2 Archived for Free Replay (No Prizes Attached)</span>
-        <span>Toolkit Ready: 100-Word Crypto Scramble · Cipher &amp; SHA Lab · 12-Word Scratchpad</span>
+<body data-theme="deck">
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleMenu(false)"></div>
+  <aside class="drawer" id="nav-drawer" aria-label="Site navigation">
+    <div class="drawer-head">
+      <strong style="color:var(--gold);">Menu</strong>
+      <button class="mini-btn" type="button" onclick="toggleMenu(false)">✕</button>
+    </div>
+    <a href="index.html">Signal Deck</a>
+    <a href="puzzles.html">Puzzles &amp; Games</a>
+    <a href="cipher-lab.html">Cipher Lab</a>
+    <a href="learn.html">Keys Guide</a>
+    <a href="claims.html">Claim Log</a>
+    <a href="archive.html">History &amp; Replays</a>
+  </aside>
+  <div class="ticker-bar">
+    <div class="ticker" id="ticker" role="region" aria-label="Announcements">
+      <div class="ticker-track" id="ticker-track">
+        <div class="ticker-copy" data-ticker-copy>
+          <span>ROUND 3 NYE — 2,027 BEAM + 2,027 DAND</span>
+          <span>Rounds 1 &amp; 2 Archived for Replay</span>
+          <span>Games &amp; Cipher Lab</span>
+        </div>
       </div>
     </div>
+    <select class="mini-select" id="drop-mode" aria-label="Preview drop state">
+      <option value="pre">Preview: Pre-Launch</option>
+      <option value="live">Preview: Live Drop</option>
+    </select>
+    <select class="mini-select" id="theme-select" aria-label="Theme switcher">
+      <option value="deck">Signal Deck</option>
+      <option value="pine">Holiday Pine</option>
+      <option value="contrast">High Contrast</option>
+    </select>
+    <button class="mini-btn" id="pause-ticker" type="button">Pause</button>
   </div>
 
   <div class="wrap">
     <nav class="topbar">
-      <a class="brand" href="index.html">
-        <img src="1000007588.png" alt="DAND logo" />
-        <span>Dandelion · Signal Deck</span>
-      </a>
+      <div class="brand-group">
+        <button class="mini-btn" type="button" aria-label="Open menu" onclick="toggleMenu(true)">☰ Menu</button>
+        <a class="brand" href="index.html">
+          <img src="1000007588.png" alt="DAND logo" />
+          <span>Dandelion · Signal Deck</span>
+        </a>
+      </div>
       <div class="topbar-right">
-        <div class="nav">
-          <a href="index.html">Deck</a>
-          <a href="archive.html">History &amp; Replays</a>
-          <a href="puzzles.html">Games &amp; Ciphers</a>
-          <a href="learn.html">Keys Guide</a>
-        </div>
-        <div class="beam-box" title="Live BEAM/USD reference price">
-          <span class="beam-dot" aria-hidden="true"></span>
-          <span>BEAM</span>
-          <span class="beam-val" id="beam-price">--</span>
+        <div class="beam-wrap">
+          <div class="beam-box" title="BEAM reference price">
+            <span class="beam-dot" aria-hidden="true"></span>
+            <span>BEAM</span>
+            <span class="beam-val" id="beam-price">--</span>
+          </div>
+          <span class="beam-ref" id="beam-ref">Ref · checking</span>
         </div>
       </div>
     </nav>
 
     <section class="hero">
       <div class="panel">
-        <span class="pill">Round 3 · New Year Drop Incoming</span>
-        <h1>Confidential Asset #214, Decked Out.</h1>
-        <p class="lead">
-          Rounds 1 and 2 are archived for free replay (no prizes attached), while the New Year countdown prepares the next Beam hunt.
+        <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
+        <span class="pill" id="hero-pill">Round 3 · New Year's Eve</span>
+        <h1 id="hero-title">2,027 BEAM &amp; 2,027 DAND Incoming.</h1>
+        <p class="lead" id="hero-lead">
+          Rounds 1 and 2 remain open as prize-free practice archives while the New Year's Eve countdown ticks down to Round 3.
         </p>
         <div class="actions">
-          <a class="btn btn-gold" href="archive.html">Replay Solved Rounds</a>
-          <a class="btn btn-cyan" href="puzzles.html">Open Scramble &amp; Cipher Lab</a>
-          <a class="btn btn-ghost" href="learn.html">Restore &amp; Sweep Guide</a>
+          <a class="btn btn-gold" id="primary-cta" href="archive.html">Replay Solved Rounds</a>
+          <a class="btn btn-cyan" href="puzzles.html">Open Puzzles &amp; Games</a>
+          <button class="btn btn-ghost" type="button" onclick="downloadIcs()">Add NYE Reminder (.ics)</button>
         </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Pre-Launch Window (since Dec 26)</span>
+            <span id="r3-progress-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="r3-progress-fill"></div>
+          </div>
+        </div>
+
+        <details class="teaser">
+          <summary>Teaser #1 — Format Preview</summary>
+          <p>Expect a 2027-themed clue set with one extra verification step before restoring the 12-word Beam phrase.</p>
+        </details>
+        <details class="teaser">
+          <summary>Teaser #2 — Drop Rule</summary>
+          <p>First solver to sweep the wallet wins the full 2,027 BEAM + 2,027 DAND pool—move funds to a fresh address right away.</p>
+        </details>
       </div>
 
       <aside class="panel deck-side">
@@ -218,78 +349,288 @@
         </div>
         <div class="deck-meta">
           <div class="metric">
-            <small>Next Hunt</small>
-            <strong>Round 3 (TBA)</strong>
+            <small id="tz-label">Round 3 (Local)</small>
+            <strong id="r3-countdown">NYE 2027</strong>
           </div>
           <div class="metric">
-            <small>Archive</small>
-            <strong>2 Rounds</strong>
+            <small>Prize Pool</small>
+            <strong>2,027 + 2,027</strong>
           </div>
           <div class="metric">
-            <small>Lab</small>
-            <strong>100 Words</strong>
+            <small>Timezone</small>
+            <button class="mini-btn" id="tz-toggle" type="button" style="margin-top:0.15rem;">Switch UTC</button>
           </div>
         </div>
       </aside>
     </section>
 
     <section class="bento">
-      <div class="panel span-2">
-        <h2>Solved Puzzle History</h2>
-        <p class="sub">Past rounds stay playable as practice archives once claimed</p>
-        <div class="archive-list">
-          <div class="archive-row">
-            <div>
-              <strong>Round 1 — Warm-Up Hunt</strong>
-              <div class="sub" style="margin:0;">All 12 ordered clues · Replayable practice mode</div>
-            </div>
-            <div style="display:flex; gap:0.6rem; align-items:center;">
-              <span class="tag-done">Solved · Replay</span>
-              <a href="archive.html#r1">Open</a>
-            </div>
-          </div>
-          <div class="archive-row">
-            <div>
-              <strong>Round 2 — Holiday Tree Hunt</strong>
-              <div class="sub" style="margin:0;">Shuffled ornaments + number key · Replayable practice mode</div>
-            </div>
-            <div style="display:flex; gap:0.6rem; align-items:center;">
-              <span class="tag-done">Solved · Replay</span>
-              <a href="archive.html#r2">Open</a>
-            </div>
-          </div>
+      <div class="panel span-2 signal-panel">
+        <div class="signal-header">
+          <span class="signal-tag">Daily Signal · Auto 10s</span>
+          <span class="signal-count" id="signal-count">1 / 30</span>
+        </div>
+        <div class="signal-quote" id="daily-signal-text">
+          Mimblewimble keeps amounts confidential with Pedersen commitments and range proofs.
+        </div>
+        <div class="signal-actions">
+          <button class="btn btn-gold" type="button" onclick="nextSignal()">Next Tip</button>
+          <button class="btn btn-ghost" type="button" onclick="randomSignal()">Random</button>
+          <button class="btn btn-ghost" id="toggle-auto-signal" type="button" onclick="toggleAutoSignal()">Pause Auto</button>
         </div>
       </div>
 
       <div class="panel">
-        <h2>Lab Shortcuts</h2>
-        <p class="sub">Everything you built stays in one place.</p>
+        <h2>Claim Log &amp; Guides</h2>
+        <p class="sub">Past prize pools, archive replays, and tools.</p>
         <div class="archive-list">
-          <a class="archive-row" href="puzzles.html"><strong>12-Word Scratchpad</strong><span>→</span></a>
-          <a class="archive-row" href="puzzles.html"><strong>Cipher &amp; SHA Lab</strong><span>→</span></a>
-          <a class="archive-row" href="puzzles.html"><strong>100-Word Scramble</strong><span>→</span></a>
+          <a class="archive-row" href="claims.html"><strong>Claim Log</strong><span>→</span></a>
+          <a class="archive-row" href="cipher-lab.html"><strong>Cipher Lab</strong><span>→</span></a>
+          <a class="archive-row" href="learn.html"><strong>Keys Guide</strong><span>→</span></a>
+        </div>
+      </div>
+
+      <div class="panel span-2">
+        <h2>Wallet-Sweep Readiness Checklist</h2>
+        <p class="sub">Quick local check before Round 3 unlocks (saved in your browser).</p>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-chk="beam-wallet" /> Beam Wallet installed &amp; synced</label></li>
+          <li><label><input type="checkbox" data-chk="fresh-addr" /> Fresh personal receive address ready for sweeping</label></li>
+          <li><label><input type="checkbox" data-chk="asset-id" /> Asset #214 (DAND) verified in archive/guides</label></li>
+          <li><label><input type="checkbox" data-chk="scratchpad" /> Scratchpad &amp; cipher lab bookmarked</label></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>Practice Lab</h2>
+        <p class="sub">Offline-friendly mini-games.</p>
+        <div class="archive-list">
+          <a class="archive-row" href="puzzles.html"><strong>Puzzles Hub</strong><span>→</span></a>
+          <a class="archive-row" href="archive.html#replay-checker"><strong>SHA-256 Checker</strong><span>→</span></a>
         </div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong style="color:var(--gold);">Dandelion (DAND)</strong> · Asset #214
+      </div>
+      <div class="footer-links">
+        <a href="https://x.com/dandeloin_214" target="_blank" rel="noopener">X (@dandeloin_214)</a>
+        <a href="mailto:support@dandelion214.com">support@dandelion214.com</a>
+        <a href="claims.html">Claim Log</a>
+        <a href="puzzles.html">Puzzles Hub</a>
+      </div>
+    </footer>
   </div>
 
   <script>
-    // Duplicate ticker content once so -50% translation loops seamlessly
-    (function initTicker() {
-      const track = document.getElementById("ticker-track");
-      const base = track.querySelector("[data-ticker-copy]");
-      if (!track || !base) return;
-      const clone = base.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
+    function toggleMenu(open) {
+      document.getElementById("nav-drawer").classList.toggle("open", open);
+      document.getElementById("drawer-backdrop").classList.toggle("open", open);
+    }
+
+    (function buildSparks() {
+      const layer = document.getElementById("burst-layer");
+      const colors = ["#f5c451", "#57d6e6", "#5be3a5", "#ef476f"];
+      for (let i = 0; i < 22; i++) {
+        const s = document.createElement("span");
+        s.className = "spark";
+        s.style.left = `${(i * 4.7) % 100}%`;
+        s.style.background = colors[i % colors.length];
+        s.style.animationDelay = `${(i * 0.14) % 1.8}s`;
+        layer.appendChild(s);
+      }
     })();
 
-    // Fetch live BEAM price (cached for offline/rate-limit resilience)
+    (function initChromeControls() {
+      const track = document.getElementById("ticker-track");
+      const base = track.querySelector("[data-ticker-copy]");
+      if (track && base) {
+        const clone = base.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      }
+      const ticker = document.getElementById("ticker");
+      const pauseBtn = document.getElementById("pause-ticker");
+      pauseBtn.addEventListener("click", () => {
+        const paused = ticker.classList.toggle("paused");
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+      });
+
+      const themeSel = document.getElementById("theme-select");
+      const savedTheme = localStorage.getItem("dand_theme") || "deck";
+      document.body.dataset.theme = savedTheme;
+      themeSel.value = savedTheme;
+      themeSel.addEventListener("change", () => {
+        document.body.dataset.theme = themeSel.value;
+        localStorage.setItem("dand_theme", themeSel.value);
+      });
+
+      const dropSel = document.getElementById("drop-mode");
+      const pill = document.getElementById("hero-pill");
+      const title = document.getElementById("hero-title");
+      const lead = document.getElementById("hero-lead");
+      const cta = document.getElementById("primary-cta");
+      const burst = document.getElementById("burst-layer");
+
+      function applyDropMode() {
+        const isLive = dropSel.value === "live";
+        pill.textContent = isLive ? "Round 3 · Live Drop Preview" : "Round 3 · New Year's Eve";
+        pill.className = isLive ? "pill live" : "pill";
+        title.textContent = isLive ? "Round 3 Is Live — 2,027 BEAM + 2,027 DAND." : "2,027 BEAM & 2,027 DAND Incoming.";
+        lead.textContent = isLive
+          ? "Solve the clues, restore the wallet in Beam, and sweep the prize pool to a fresh address."
+          : "Rounds 1 and 2 remain open as prize-free practice archives while the New Year's Eve countdown ticks down to Round 3.";
+        cta.textContent = isLive ? "Jump to Puzzle Lab" : "Replay Solved Rounds";
+        cta.href = isLive ? "puzzles.html" : "archive.html";
+        burst.classList.toggle("active", isLive);
+      }
+      dropSel.addEventListener("change", applyDropMode);
+    })();
+
+    (function startCountdown() {
+      const target = new Date("2027-01-01T00:00:00-05:00").getTime();
+      const windowStart = new Date("2026-12-26T00:00:00-05:00").getTime();
+      const el = document.getElementById("r3-countdown");
+      const tzLabel = document.getElementById("tz-label");
+      const tzBtn = document.getElementById("tz-toggle");
+      const pctEl = document.getElementById("r3-progress-pct");
+      const fillEl = document.getElementById("r3-progress-fill");
+      let showUtc = false;
+
+      tzBtn.addEventListener("click", () => {
+        showUtc = !showUtc;
+        tzLabel.textContent = showUtc ? "Round 3 (UTC)" : "Round 3 (Local)";
+        tzBtn.textContent = showUtc ? "Switch Local" : "Switch UTC";
+        tick();
+      });
+
+      function tick() {
+        const now = Date.now();
+        const diff = target - now;
+        const span = Math.max(1, target - windowStart);
+        const pct = Math.min(100, Math.max(0, ((now - windowStart) / span) * 100));
+        if (pctEl) pctEl.textContent = `${pct.toFixed(0)}%`;
+        if (fillEl) fillEl.style.width = `${pct.toFixed(1)}%`;
+
+        if (!el) return;
+        if (diff <= 0) { el.textContent = "LIVE"; return; }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.textContent = showUtc ? `${d}d ${h}h ${m}m ${s}s (05Z)` : `${d}d ${h}h ${m}m ${s}s`;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    function downloadIcs() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Dandelion DAND//Round 3//EN",
+        "BEGIN:VEVENT",
+        "UID:dandelion-round3-2027@dandelion214.com",
+        "DTSTAMP:20261226T000000Z",
+        "DTSTART:20270101T050000Z",
+        "SUMMARY:Dandelion (DAND) Round 3 — 2,027 BEAM + 2,027 DAND",
+        "DESCRIPTION:New Year's Eve drop.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dandelion-round3-nye.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    (function initChecklist() {
+      document.querySelectorAll("[data-chk]").forEach((box) => {
+        const key = `dand_chk_${box.dataset.chk}`;
+        box.checked = localStorage.getItem(key) === "1";
+        box.addEventListener("change", () => {
+          localStorage.setItem(key, box.checked ? "1" : "0");
+        });
+      });
+    })();
+
+    const signals = [
+      "Mimblewimble keeps amounts confidential with Pedersen commitments and range proofs.",
+      "Always sweep a solved prize wallet into a fresh personal Beam address right away.",
+      "SHA-256 is a one-way digest—great for verifying commitments, never for decrypting.",
+      "Shuffled tree ornaments + a number key make seed-order mistakes much harder.",
+      "Check lowercase spelling and extra spaces before restoring any 12-word phrase.",
+      "Confidential Assets on Beam let tokens share privacy guarantees with BEAM.",
+      "One swapped word in a seed phrase derives a completely different wallet.",
+      "Base64 uses A-Z, a-z, 0-9, +, / and = padding—it's encoding, not encryption.",
+      "Hexadecimal uses base-16 (0-9 and a-f); two hex chars equal one byte.",
+      "ROT13 is a Caesar cipher fixed at a shift of 13—running it twice returns the original.",
+      "Atbash mirrors the alphabet (A↔Z, B↔Y) with no numeric key required.",
+      "Kernel proofs in Mimblewimble verify transaction validity without revealing inputs.",
+      "Range proofs prove a committed value is non-negative without exposing the amount.",
+      "In treasure hunts, speed matters—have your fresh Beam receive address ready early.",
+      "Archive replays remove prizes so newcomers can practice without false hope.",
+      "A tiny change in input completely scrambles a SHA-256 digest (the avalanche effect).",
+      "Keep live recovery words offline—never paste them into browser cipher labs.",
+      "Cut-through in Mimblewimble cancels intermediate outputs to keep chain history lean.",
+      "Double-check asset IDs (#214 for Dandelion) before accepting unfamiliar tokens.",
+      "If a cipher output looks like gibberish, try shifting the other direction or checking encoding.",
+      "Deterministic wallets derive many addresses from one underlying master seed.",
+      "Peer-to-peer dandelion relay helps obscure where a transaction first entered the network.",
+      "Transaction fees in BEAM cover network processing—keep a small buffer when sweeping.",
+      "Word scrambles are great warm-ups for spotting anagrams and prefixes fast.",
+      "Always verify downloads from official Beam channels before restoring wallets.",
+      "A checksum catches typos early, though it cannot recover a missing word.",
+      "Test your local workflow on archived rounds before Round 3 drops.",
+      "Consistent naming (like lowercase tickers) prevents copy-paste mismatches.",
+      "Watch for homoglyphs and lookalike characters in multi-step clues.",
+      "2027's pool—2,027 BEAM + 2,027 DAND—rewards both accuracy and fast execution."
+    ];
+    let sigIdx = 0;
+    let sigPaused = false;
+    let sigTimerId = null;
+
+    function renderSignal() {
+      document.getElementById("daily-signal-text").textContent = signals[sigIdx];
+      document.getElementById("signal-count").textContent = `${sigIdx + 1} / ${signals.length}`;
+    }
+    function scheduleSignalTimer() {
+      clearInterval(sigTimerId);
+      sigTimerId = setInterval(() => {
+        if (sigPaused) return;
+        sigIdx = (sigIdx + 1) % signals.length;
+        renderSignal();
+      }, 10000);
+    }
+    function nextSignal() {
+      sigIdx = (sigIdx + 1) % signals.length;
+      renderSignal();
+      scheduleSignalTimer();
+    }
+    function randomSignal() {
+      sigIdx = Math.floor(Math.random() * signals.length);
+      renderSignal();
+      scheduleSignalTimer();
+    }
+    function toggleAutoSignal() {
+      sigPaused = !sigPaused;
+      document.getElementById("toggle-auto-signal").textContent = sigPaused ? "Resume Auto" : "Pause Auto";
+    }
+    scheduleSignalTimer();
+
     (async function loadBeamPrice() {
       const el = document.getElementById("beam-price");
+      const ref = document.getElementById("beam-ref");
       const cached = localStorage.getItem("dand_beam_usd");
-      if (cached && el) el.textContent = `$${cached}`;
-
+      if (cached && el) {
+        el.textContent = `$${cached}`;
+        if (ref) ref.textContent = "Ref · cached";
+      }
       try {
         const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=beam&vs_currencies=usd");
         if (!res.ok) return;
@@ -299,10 +640,9 @@
           const formatted = usd.toFixed(4);
           localStorage.setItem("dand_beam_usd", formatted);
           if (el) el.textContent = `$${formatted}`;
+          if (ref) ref.textContent = "Ref · live";
         }
-      } catch {
-        // Keep cached or "--" when offline or blocked by CORS
-      }
+      } catch {}
     })();
   </script>
 </body>

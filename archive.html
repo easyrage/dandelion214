@@ -49,6 +49,10 @@
       background: var(--cyan); color: #06151d; cursor: pointer;
     }
     .status { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; }
+    .hash-out {
+      margin-top: 0.65rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem; color: var(--cyan); word-break: break-all;
+    }
   </style>
 </head>
 <body>
@@ -106,6 +110,19 @@
       </div>
       <div class="status" id="r2-status">Ready for replay.</div>
     </section>
+
+    <section id="replay-checker" class="card">
+      <div class="head">
+        <h2>Local SHA-256 Replay Checker</h2>
+        <span class="badge">Local Only</span>
+      </div>
+      <p style="color:var(--muted);">Hash a practice clue or note locally in your browser to compare against a published digest (never paste live recovery phrases).</p>
+      <div class="replay-row">
+        <input id="sha-input" type="text" autocomplete="off" placeholder="Enter practice answer or label..." />
+        <button type="button" onclick="runLocalSha()">Compute SHA-256</button>
+      </div>
+      <div class="hash-out" id="sha-output">SHA-256: waiting for input</div>
+    </section>
   </div>
 
   <script>
@@ -122,6 +139,18 @@
         document.getElementById(`${round}-status`).textContent = `Loaded saved note: "${saved}"`;
       }
     });
+
+    async function runLocalSha() {
+      const text = document.getElementById("sha-input").value;
+      const out = document.getElementById("sha-output");
+      if (!crypto?.subtle) {
+        out.textContent = "SHA-256: Web Crypto requires a local server or HTTPS.";
+        return;
+      }
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      out.textContent = `SHA-256: ${hex}`;
+    }
   </script>
 </body>
 </html>

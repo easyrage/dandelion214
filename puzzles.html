@@ -7,627 +7,491 @@
   <link rel="icon" href="1000007588.png" />
   <style>
     :root {
-      --bg: #050b14;
-      --card: #0c1726;
-      --border: #1e334d;
-      --text: #e6f1ff;
-      --muted: #8ea4bf;
-      --accent: #4dd0e1;
-      --accent-dim: rgba(77, 208, 225, 0.14);
-      --gold: #ffd166;
+      --bg: #070d16; --surface: #0e1a2b; --surface-2: #091220;
+      --line: rgba(126, 214, 223, 0.22); --text: #eef6fb; --muted: #9cb3c9;
+      --gold: #f5c451; --cyan: #57d6e6; --ok: #5be3a5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0d2036 0%, var(--bg) 60%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); line-height: 1.55;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.94rem; }
+    header { padding: 1.8rem 0 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.35rem; }
+    .sub { color: var(--muted); }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
+    /* Dandelion Seed Hub */
+    .wheel-card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 28px rgba(245, 196, 81, 0.16);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin: 1.1rem 0 1.4rem;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
+    .wheel-card h2 { color: var(--gold); }
+    .wheel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;
     }
-    .brand img { width: 32px; height: 32px; border-radius: 50%; }
-    .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.95rem; }
-    .nav-links .xmas-link { color: var(--gold); font-weight: 600; }
-
-    header { padding: 2.5rem 0 1.5rem; }
-    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); max-width: 680px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.6rem;
-      margin-bottom: 1.4rem;
+    .hub-arena {
+      position: relative;
+      width: 100%;
+      height: clamp(440px, 62vw, 540px);
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(245, 196, 81, 0.15), rgba(7, 13, 22, 0.94) 72%);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      overflow: hidden;
     }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .badge {
-      display: inline-block;
-      padding: 0.22rem 0.65rem;
+    .dandelion-core {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: clamp(156px, 28vw, 214px);
+      height: clamp(156px, 28vw, 214px);
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--accent-dim);
-      color: var(--accent);
-      border: 1px solid rgba(77, 208, 225, 0.35);
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      box-shadow: 0 0 44px rgba(245, 196, 81, 0.32);
+      pointer-events: none;
+    }
+    .dandelion-core img { width: 100%; height: 100%; object-fit: cover; }
+
+    .seed-pod {
+      position: absolute; left: 0; top: 0; z-index: 3;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 0.14rem;
+      min-width: 94px; padding: 0.34rem 0.6rem; border-radius: 999px;
+      background: rgba(9, 18, 32, 0.92); border: 1px solid var(--cyan);
+      color: var(--text); font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); user-select: none; will-change: transform;
+    }
+    .seed-pod:hover { border-color: var(--gold); color: var(--gold); }
+    .seed-pod svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; }
+
+    /* Gold-framed cards across every puzzle section */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.12);
+      border-radius: 16px;
+      padding: 1.4rem;
+      margin-bottom: 1.2rem;
+      scroll-margin-top: 1.2rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      border-color: #ffe082;
+      box-shadow: 0 0 30px rgba(245, 196, 81, 0.22);
+    }
+    .card:target {
+      border-color: var(--cyan);
+      box-shadow: 0 0 34px rgba(87, 214, 230, 0.32);
     }
 
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; min-width: 460px; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
-
-    .game-slots {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.75rem;
-      margin: 1rem 0;
+    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .badge {
+      font-size: 0.75rem; font-weight: 700; color: var(--gold);
+      background: rgba(245, 196, 81, 0.14); border: 1px solid rgba(245, 196, 81, 0.35);
+      padding: 0.2rem 0.6rem; border-radius: 999px;
     }
-    .cipher-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-      margin: 1rem 0;
-    }
-    .slot {
-      background: rgba(5, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-    }
-    .slot label { display: block; font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 0.3rem; }
-    .slot input, .slot select {
-      width: 100%;
-      padding: 0.45rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .scramble-box {
-      background: rgba(5, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      margin: 1rem 0;
-    }
-    .scrambled-word {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-      word-break: break-word;
-    }
-    .scramble-hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
-    .scramble-input {
-      width: 100%;
-      max-width: 340px;
-      padding: 0.55rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
+    .hud { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--cyan); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.95rem; }
     .btn {
-      display: inline-block;
-      padding: 0.6rem 1.15rem;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
+      padding: 0.55rem 0.95rem; border-radius: 10px; border: none; font-weight: 700;
+      cursor: pointer; background: var(--cyan); color: #06151d; font-size: 0.88rem;
     }
-    .btn-primary { background: var(--accent); color: #04101c; }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(5, 11, 20, 0.65); }
-    .game-status {
-      margin-top: 0.85rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-      word-break: break-word;
-    }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+    .status { margin-top: 0.65rem; font-size: 0.9rem; color: var(--muted); }
 
-    footer {
-      text-align: center;
-      padding: 2rem 0 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-      margin-top: 2rem;
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-top: 0.75rem; }
+    @media (max-width: 600px) { .mem-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mem-card {
+      padding: 1.05rem 0.5rem; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; text-transform: uppercase; letter-spacing: 0.03em;
     }
+    .mem-card.revealed { border-color: var(--cyan); color: var(--cyan); }
+    .mem-card.matched { border-color: var(--ok); color: var(--ok); background: rgba(91, 227, 165, 0.1); }
+
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 0.6rem; margin-top: 0.7rem; }
+    @media (max-width: 560px) { .choices { grid-template-columns: 1fr; } }
+    .choice-btn {
+      padding: 0.7rem 0.85rem; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .choice-btn:hover { border-color: var(--gold); }
+
+    .scramble-list { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 0.65rem; margin-top: 0.75rem; }
+    @media (max-width: 720px) { .scramble-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .scramble-list { grid-template-columns: 1fr; } }
+    .scramble-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem; }
+    .scramble-item small { display: block; color: var(--gold); font-weight: 700; }
+    .scramble-item strong { display: block; color: var(--cyan); margin: 0.2rem 0 0.4rem; letter-spacing: 0.08em; }
+    .scramble-item input { width: 100%; padding: 0.45rem 0.55rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+
+    .idx-grid { display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 0.65rem; margin-top: 0.75rem; }
+    @media (max-width: 680px) { .idx-grid { grid-template-columns: repeat(2, 1fr); } }
+    .idx-cell { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem; }
+    .idx-cell small { display: block; color: var(--gold); font-weight: 700; margin-bottom: 0.3rem; }
+    .idx-cell select { width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="index.html">
-        <img src="1000007588.png" alt="DAND icon" />
-        <span>Dandelion (DAND)</span>
-      </a>
-      <div class="nav-links">
-        <a href="index.html#round-1">Round 1</a>
-        <a class="xmas-link" href="round2.html">Round 2 (Xmas)</a>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="index.html" style="font-weight:700; color:var(--text);">← Dandelion Signal Deck</a>
+      <div class="nav">
+        <a href="index.html">Deck</a>
+        <a href="claims.html">Claim Log</a>
+        <a href="archive.html">History &amp; Replays</a>
         <a href="puzzles.html">Puzzles &amp; Games</a>
-        <a href="learn.html">Learn Crypto</a>
-        <a href="puzzles.html#difficulty-scale">Difficulty</a>
+        <a href="cipher-lab.html">Cipher Lab</a>
+        <a href="learn.html">Keys Guide</a>
       </div>
     </nav>
 
     <header>
       <h1>Puzzles &amp; Games</h1>
-      <p class="subtitle">
-        100-word crypto scramble, multi-mode cipher &amp; SHA hash lab, offline 12-word scratchpad, and difficulty tiers.
-      </p>
+      <p class="sub">Click any floating dandelion seed to jump to a game or open the Cipher Lab.</p>
     </header>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Offline 12-Word Scratchpad</h2>
-        <span class="badge">Local Only</span>
-      </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Type your solved guesses into slots 1–12 to check spacing and count locally. Nothing is sent over the network.
-      </p>
-
-      <div class="game-slots" id="slots"></div>
-
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" type="button" onclick="checkScratchpad()">Check Count &amp; Format</button>
-        <button class="btn btn-ghost" type="button" onclick="clearScratchpad()">Clear Slots</button>
-      </div>
-      <div class="game-status" id="game-status">0 of 12 slots filled.</div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>Mini-Game: Cipher &amp; Hash Lab</h2>
-        <span class="badge">Caesar · ROT13 · Atbash · Base64 · Hex · SHA</span>
-      </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Decode ciphers, convert encodings, or compute SHA-256/SHA-1 digests locally. Note: SHA hashes are one-way digests, not reversible ciphers.
-      </p>
-
-      <div class="cipher-grid">
-        <div class="slot">
-          <label for="cipher-mode">Mode</label>
-          <select id="cipher-mode" onchange="syncCipherControls()">
-            <option value="caesar-decode">Caesar (Shift Back)</option>
-            <option value="caesar-encode">Caesar (Shift Forward)</option>
-            <option value="rot13">ROT13</option>
-            <option value="atbash">Atbash (A↔Z)</option>
-            <option value="base64-decode">Base64 Decode</option>
-            <option value="base64-encode">Base64 Encode</option>
-            <option value="hex-decode">Hex Decode</option>
-            <option value="hex-encode">Hex Encode</option>
-            <option value="sha256">SHA-256 Digest</option>
-            <option value="sha1">SHA-1 Digest</option>
-          </select>
+    <section class="wheel-card">
+      <div class="wheel-head">
+        <div>
+          <h2>Dandelion Seed Hub</h2>
+          <p class="sub">Seeds drift and bounce around the bloom—click one to open it.</p>
         </div>
-        <div class="slot" style="grid-column: span 2;">
-          <label for="cipher-input">Input Text</label>
-          <input id="cipher-input" type="text" value="QNQRYVBA" autocomplete="off" />
-        </div>
-        <div class="slot" id="shift-slot">
-          <label for="cipher-shift">Shift (0–25)</label>
-          <input id="cipher-shift" type="number" min="0" max="25" value="13" />
+        <button class="btn ghost" id="toggle-float" type="button">Pause Float</button>
+      </div>
+      <div class="hub-arena" id="hub-arena">
+        <div class="dandelion-core">
+          <img src="1000007588.png" alt="Dandelion center bloom" />
         </div>
       </div>
-
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" type="button" onclick="runCipherLab()">Run</button>
-        <button class="btn btn-ghost" type="button" onclick="cycleSampleCipher()">Load Sample</button>
-      </div>
-      <div class="game-status" id="cipher-output">Caesar (-13): DANDELION</div>
     </section>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Mini-Game: Crypto Word Scramble</h2>
-        <span class="badge">100 Words · Local Only</span>
+    <section id="memory" class="card">
+      <div class="head">
+        <h2>Crypto Pair Match</h2>
+        <div class="hud">
+          <span class="badge">8 Boxes · 50-Word Bank</span>
+          <span id="mem-moves">Moves: 0</span>
+          <span id="mem-timer">Time: 0s</span>
+        </div>
       </div>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Unscramble 100 crypto, privacy, and Beam-related words. Keep live recovery phrases out of client-side scripts.
-      </p>
-
-      <div class="scramble-box">
-        <div class="scrambled-word" id="scramble-word">L O A D I N G</div>
-        <div class="scramble-hint" id="scramble-hint">Hint: ...</div>
-        <input class="scramble-input" id="scramble-guess" type="text" autocomplete="off" placeholder="Type your guess..." />
+      <p class="sub">Match 4 pairs of crypto terms drawn from a 50-word pool. Cards start numbered 1–8.</p>
+      <div class="mem-grid" id="mem-grid"></div>
+      <div class="actions">
+        <button class="btn ghost" type="button" onclick="buildMemoryDeck()">New 8-Box Deck</button>
       </div>
-
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" type="button" onclick="checkScramble()">Check Answer</button>
-        <button class="btn btn-ghost" type="button" onclick="reshuffleCurrent()">Shuffle Letters</button>
-        <button class="btn btn-ghost" type="button" onclick="nextScramble()">Next Word</button>
-        <button class="btn btn-ghost" type="button" onclick="randomScramble()">Random Word</button>
-      </div>
-      <div class="game-status" id="scramble-status">Word 1 of 100</div>
+      <div class="status" id="mem-status">0 / 4 pairs matched.</div>
     </section>
 
-    <section id="difficulty-scale" class="card">
-      <div class="card-header">
-        <h2>Difficulty Scale</h2>
-        <span class="badge">0.5 ★ – 5 ★</span>
+    <section id="hash-hunt" class="card">
+      <div class="head">
+        <h2>Hash-Prefix Hunt</h2>
+        <span class="badge">SHA-256</span>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Rating</th>
-              <th>Tier</th>
-              <th>Typical Mechanics</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>0.5 – 1 ★</td>
-              <td>Warm-Up</td>
-              <td>Direct riddles, simple lookups, or starter words</td>
-            </tr>
-            <tr>
-              <td>1.5 – 2.5 ★</td>
-              <td>Standard</td>
-              <td>Wordplay, basic ciphers, cross-post clues</td>
-            </tr>
-            <tr>
-              <td>3 – 4 ★</td>
-              <td>Hard</td>
-              <td>Multi-step puzzles, hidden metadata, shuffled order</td>
-            </tr>
-            <tr>
-              <td>4.5 – 5 ★</td>
-              <td>Master</td>
-              <td>Layered ciphers, steganography, finale pools</td>
-            </tr>
-          </tbody>
-        </table>
+      <p class="sub">Target 6-char prefix: <strong id="hash-prefix" style="color:var(--gold);">------</strong></p>
+      <div class="choices" id="hash-choices"></div>
+      <div class="actions">
+        <button class="btn ghost" type="button" onclick="initHashHunt()">New Round</button>
       </div>
+      <div class="status" id="hash-status">Pick the candidate string whose SHA-256 starts with that prefix.</div>
     </section>
 
-    <footer>
-      <p>
-        Dandelion (DAND) · <a href="index.html">Home</a> · <a href="round2.html">Round 2 (Xmas)</a> · <a href="learn.html">Learn Crypto</a> ·
-        <a href="mailto:support@dandelion214.com">support@dandelion214.com</a>
-      </p>
-    </footer>
+    <section id="unscramble" class="card">
+      <div class="head">
+        <h2>Anagram / Seed-Word Unscrambler</h2>
+        <div class="hud">
+          <span class="badge">12 Words · Timed</span>
+          <span id="unscramble-timer">Time: 0s</span>
+        </div>
+      </div>
+      <p class="sub">Unscramble all 12 crypto terms from the 50-word bank.</p>
+      <div class="scramble-list" id="scramble-list"></div>
+      <div class="actions">
+        <button class="btn" type="button" onclick="checkUnscramble()">Check Words</button>
+        <button class="btn ghost" type="button" onclick="buildUnscramble()">New 12-Word Set</button>
+      </div>
+      <div class="status" id="unscramble-status">0 / 12 solved.</div>
+    </section>
+
+    <section id="index-grid" class="card">
+      <div class="head">
+        <h2>Number-to-Index Grid</h2>
+        <span class="badge">Round 3 Prep</span>
+      </div>
+      <p class="sub">Map each shuffled key token back to its original position (1–12).</p>
+      <div class="idx-grid" id="idx-grid"></div>
+      <div class="actions">
+        <button class="btn" type="button" onclick="checkIndexGrid()">Verify Order</button>
+        <button class="btn ghost" type="button" onclick="buildIndexGrid()">Shuffle Key</button>
+      </div>
+      <div class="status" id="idx-status">0 / 12 matched.</div>
+    </section>
   </div>
 
   <script>
-    // 1. Offline 12-Word Scratchpad
-    const slotsContainer = document.getElementById("slots");
-    for (let i = 1; i <= 12; i++) {
-      const div = document.createElement("div");
-      div.className = "slot";
-      div.innerHTML = `<label for="w${i}">Word ${i}</label><input id="w${i}" type="text" autocomplete="off" placeholder="lowercase word" />`;
-      slotsContainer.appendChild(div);
-    }
-
-    function getWords() {
-      return Array.from({ length: 12 }, (_, idx) =>
-        document.getElementById(`w${idx + 1}`).value.trim().toLowerCase()
-      );
-    }
-
-    function checkScratchpad() {
-      const words = getWords();
-      const filled = words.filter(Boolean).length;
-      const hasSpaces = words.some(w => /\s/.test(w));
-      const status = document.getElementById("game-status");
-      if (hasSpaces) {
-        status.textContent = "Keep each slot to a single word (no spaces).";
-      } else if (filled < 12) {
-        status.textContent = `${filled} of 12 slots filled.`;
-      } else {
-        status.textContent = "All 12 single-word slots filled. Verify word validity inside your Beam Wallet.";
-      }
-    }
-
-    function clearScratchpad() {
-      for (let i = 1; i <= 12; i++) document.getElementById(`w${i}`).value = "";
-      document.getElementById("game-status").textContent = "0 of 12 slots filled.";
-    }
-
-    // 2. Cipher & Hash Lab
-    const sampleCiphers = [
-      { mode: "caesar-decode", text: "QNQRYVBA", shift: 13 },
-      { mode: "rot13", text: "Ornz Cevivpl", shift: 13 },
-      { mode: "atbash", text: "WZMWVORLM", shift: 0 },
-      { mode: "base64-decode", text: "RGFuZGVsaW9u", shift: 0 },
-      { mode: "hex-decode", text: "44414e44", shift: 0 },
-      { mode: "sha256", text: "dandelion", shift: 0 }
+    const CRYPTO_WORDS_50 = [
+      "beam", "dandelion", "mimblewimble", "kernel", "utxo", "rangeproof", "pedersen", "blinding",
+      "nonce", "hash", "digest", "sha256", "merkle", "cipher", "caesar", "rot13", "atbash", "base64",
+      "hex", "entropy", "seed", "mnemonic", "passphrase", "wallet", "sweep", "asset", "confidential",
+      "relay", "stem", "fluff", "node", "peers", "block", "header", "height", "fee", "atomic",
+      "swap", "ledger", "signature", "schnorr", "public", "private", "address", "sbbs", "horizon",
+      "cutthrough", "proof", "verify", "zk"
     ];
-    let sampleIndex = 0;
 
-    function shiftAlpha(str, amount) {
-      const norm = ((amount % 26) + 26) % 26;
-      return str.replace(/[a-z]/gi, (ch) => {
-        const base = ch >= "a" && ch <= "z" ? 97 : 65;
-        return String.fromCharCode(((ch.charCodeAt(0) - base + norm) % 26) + base);
+    (function initSeedHub() {
+      const arena = document.getElementById("hub-arena");
+      const coreEl = arena.querySelector(".dandelion-core");
+      const pauseBtn = document.getElementById("toggle-float");
+
+      const defs = [
+        { label: "Pair Match", target: "#memory" },
+        { label: "Hash Hunt", target: "#hash-hunt" },
+        { label: "Unscramble", target: "#unscramble" },
+        { label: "Index 1-12", target: "#index-grid" },
+        { label: "Morse 2-Way", href: "cipher-lab.html" },
+        { label: "Crossword", href: "cipher-lab.html" },
+        { label: "Claim Log", href: "claims.html" }
+      ];
+
+      const seedSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9L7 4"/><path d="M12 9l5-5"/><path d="M12 9V3"/><path d="M9 7l-3 2"/><path d="M15 7l3 2"/></svg>`;
+
+      const pods = defs.map((d, i) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "seed-pod";
+        el.innerHTML = `${seedSvg}<span>${d.label}</span>`;
+        el.addEventListener("click", () => {
+          if (d.href) window.location.href = d.href;
+          else document.querySelector(d.target)?.scrollIntoView({ behavior: "smooth" });
+        });
+        arena.appendChild(el);
+        const angle = (Math.PI * 2 * i) / defs.length;
+        return {
+          el,
+          x: arena.clientWidth * 0.5 + Math.cos(angle) * 165 - 48,
+          y: arena.clientHeight * 0.5 + Math.sin(angle) * 150 - 24,
+          vx: (i % 2 === 0 ? 1 : -1) * (0.7 + (i % 3) * 0.2),
+          vy: (i % 3 === 0 ? -1 : 1) * (0.65 + ((i + 1) % 3) * 0.18),
+          w: 96, h: 44
+        };
       });
-    }
 
-    function atbashAlpha(str) {
-      return str.replace(/[a-z]/gi, (ch) => {
-        const isLower = ch >= "a" && ch <= "z";
-        const base = isLower ? 97 : 65;
-        return String.fromCharCode(base + (25 - (ch.charCodeAt(0) - base)));
+      let paused = false;
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Resume Float" : "Pause Float";
       });
-    }
 
-    function hexEncode(str) {
-      return Array.from(new TextEncoder().encode(str))
-        .map(b => b.toString(16).padStart(2, "0"))
-        .join("");
-    }
+      function step() {
+        const W = arena.clientWidth, H = arena.clientHeight;
+        const coreRect = coreEl.getBoundingClientRect(), arenaRect = arena.getBoundingClientRect();
+        const cx = coreRect.left - arenaRect.left + coreRect.width / 2;
+        const cy = coreRect.top - arenaRect.top + coreRect.height / 2;
+        const coreR = coreRect.width / 2 + 12;
 
-    function hexDecode(hex) {
-      const clean = hex.replace(/\s+/g, "");
-      if (!/^[0-9a-fA-F]*$/.test(clean) || clean.length % 2 !== 0) {
-        throw new Error("Invalid hex string");
-      }
-      const bytes = new Uint8Array(clean.length / 2);
-      for (let i = 0; i < clean.length; i += 2) {
-        bytes[i / 2] = parseInt(clean.slice(i, i + 2), 16);
-      }
-      return new TextDecoder().decode(bytes);
-    }
+        if (!paused) {
+          for (const p of pods) {
+            p.w = p.el.offsetWidth || 96; p.h = p.el.offsetHeight || 44;
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 6) { p.x = 6; p.vx = Math.abs(p.vx); }
+            if (p.x + p.w > W - 6) { p.x = W - 6 - p.w; p.vx = -Math.abs(p.vx); }
+            if (p.y < 6) { p.y = 6; p.vy = Math.abs(p.vy); }
+            if (p.y + p.h > H - 6) { p.y = H - 6 - p.h; p.vy = -Math.abs(p.vy); }
 
-    async function shaDigest(algo, str) {
-      const buf = await crypto.subtle.digest(algo, new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf))
-        .map(b => b.toString(16).padStart(2, "0"))
-        .join("");
-    }
-
-    function syncCipherControls() {
-      const mode = document.getElementById("cipher-mode").value;
-      const shiftSlot = document.getElementById("shift-slot");
-      shiftSlot.style.display = (mode === "caesar-decode" || mode === "caesar-encode") ? "block" : "none";
-    }
-
-    async function runCipherLab() {
-      const mode = document.getElementById("cipher-mode").value;
-      const input = document.getElementById("cipher-input").value;
-      const shift = Number(document.getElementById("cipher-shift").value) || 0;
-      const out = document.getElementById("cipher-output");
-
-      try {
-        if (mode === "caesar-decode") {
-          out.textContent = `Caesar (-${shift}): ${shiftAlpha(input, -shift)}`;
-        } else if (mode === "caesar-encode") {
-          out.textContent = `Caesar (+${shift}): ${shiftAlpha(input, shift)}`;
-        } else if (mode === "rot13") {
-          out.textContent = `ROT13: ${shiftAlpha(input, 13)}`;
-        } else if (mode === "atbash") {
-          out.textContent = `Atbash: ${atbashAlpha(input)}`;
-        } else if (mode === "base64-encode") {
-          const bytes = new TextEncoder().encode(input);
-          const bin = Array.from(bytes, b => String.fromCharCode(b)).join("");
-          out.textContent = `Base64: ${btoa(bin)}`;
-        } else if (mode === "base64-decode") {
-          const bin = atob(input.trim());
-          const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-          out.textContent = `Decoded: ${new TextDecoder().decode(bytes)}`;
-        } else if (mode === "hex-encode") {
-          out.textContent = `Hex: ${hexEncode(input)}`;
-        } else if (mode === "hex-decode") {
-          out.textContent = `Decoded: ${hexDecode(input)}`;
-        } else if (mode === "sha256") {
-          const digest = await shaDigest("SHA-256", input);
-          out.textContent = `SHA-256: ${digest}`;
-        } else if (mode === "sha1") {
-          const digest = await shaDigest("SHA-1", input);
-          out.textContent = `SHA-1: ${digest}`;
+            const dx = (p.x + p.w / 2) - cx, dy = (p.y + p.h / 2) - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            const minD = coreR + Math.min(p.w, p.h) * 0.45;
+            if (dist < minD) {
+              const nx = dx / dist, ny = dy / dist;
+              p.x = cx + nx * minD - p.w / 2; p.y = cy + ny * minD - p.h / 2;
+              const dot = p.vx * nx + p.vy * ny;
+              p.vx -= 2 * dot * nx; p.vy -= 2 * dot * ny;
+            }
+          }
+          for (let i = 0; i < pods.length; i++) {
+            for (let j = i + 1; j < pods.length; j++) {
+              const a = pods[i], b = pods[j];
+              const dx = (b.x + b.w / 2) - (a.x + a.w / 2);
+              const dy = (b.y + b.h / 2) - (a.y + a.h / 2);
+              const dist = Math.hypot(dx, dy) || 1, minD = 96;
+              if (dist < minD) {
+                const nx = dx / dist, ny = dy / dist, push = (minD - dist) * 0.5;
+                a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+                const imp = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+                if (imp > 0) { a.vx -= imp * nx; a.vy -= imp * ny; b.vx += imp * nx; b.vy += imp * ny; }
+              }
+            }
+          }
         }
-      } catch (err) {
-        out.textContent = `Error: ${err.message || "Could not process input."}`;
+        for (const p of pods) p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
+        requestAnimationFrame(step);
       }
+      requestAnimationFrame(step);
+    })();
+
+    // Crypto Pair Match (numbered 1-8)
+    let memTimerId = null, memSeconds = 0, memStarted = false;
+    function buildMemoryDeck() {
+      clearInterval(memTimerId); memTimerId = null; memSeconds = 0; memStarted = false;
+      document.getElementById("mem-timer").textContent = "Time: 0s";
+      document.getElementById("mem-moves").textContent = "Moves: 0";
+      document.getElementById("mem-status").textContent = "0 / 4 pairs matched.";
+
+      const pool = [...CRYPTO_WORDS_50].sort(() => Math.random() - 0.5).slice(0, 4);
+      const deck = [...pool, ...pool].sort(() => Math.random() - 0.5);
+      const memGrid = document.getElementById("mem-grid");
+      memGrid.innerHTML = "";
+      let first = null, matched = 0, moves = 0, locked = false;
+
+      deck.forEach((word, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mem-card";
+        btn.textContent = String(i + 1);
+        btn.dataset.num = String(i + 1);
+        btn.dataset.word = word;
+        btn.addEventListener("click", () => {
+          if (locked || btn.classList.contains("matched") || btn === first) return;
+          if (!memStarted) {
+            memStarted = true;
+            memTimerId = setInterval(() => {
+              memSeconds++;
+              document.getElementById("mem-timer").textContent = `Time: ${memSeconds}s`;
+            }, 1000);
+          }
+          btn.textContent = word; btn.classList.add("revealed");
+          if (!first) { first = btn; return; }
+          moves++;
+          document.getElementById("mem-moves").textContent = `Moves: ${moves}`;
+          if (first.dataset.word === word) {
+            first.classList.add("matched"); btn.classList.add("matched");
+            matched++;
+            document.getElementById("mem-status").textContent =
+              matched === 4 ? `Cleared in ${moves} moves and ${memSeconds}s!` : `${matched} / 4 pairs matched.`;
+            first = null;
+            if (matched === 4) clearInterval(memTimerId);
+          } else {
+            locked = true;
+            const prev = first; first = null;
+            setTimeout(() => {
+              prev.textContent = prev.dataset.num; prev.classList.remove("revealed");
+              btn.textContent = btn.dataset.num; btn.classList.remove("revealed");
+              locked = false;
+            }, 600);
+          }
+        });
+        memGrid.appendChild(btn);
+      });
     }
+    buildMemoryDeck();
 
-    function cycleSampleCipher() {
-      sampleIndex = (sampleIndex + 1) % sampleCiphers.length;
-      const s = sampleCiphers[sampleIndex];
-      document.getElementById("cipher-mode").value = s.mode;
-      document.getElementById("cipher-input").value = s.text;
-      document.getElementById("cipher-shift").value = s.shift;
-      syncCipherControls();
-      runCipherLab();
+    // Hash-Prefix Hunt
+    async function sha256Hex(str) {
+      if (!crypto?.subtle) return null;
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
+    async function initHashHunt() {
+      const candidates = [...CRYPTO_WORDS_50].sort(() => Math.random() - 0.5).slice(0, 4);
+      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      const digest = await sha256Hex(target);
+      const prefix = digest ? digest.slice(0, 6) : "fallback";
+      document.getElementById("hash-prefix").textContent = prefix;
+      document.getElementById("hash-status").textContent = digest
+        ? "Pick the candidate string whose SHA-256 starts with that prefix."
+        : "Web Crypto unavailable on file://—use a local server for live hashing.";
 
-    // 3. 100-Word Crypto Scramble
-    const scrambleBank = [
-      ["seed", "Backup phrase starting point"],
-      ["cipher", "Encoding or decoding method"],
-      ["dandelion", "Beam confidential asset #214"],
-      ["sweep", "Moving prize funds to a fresh wallet"],
-      ["wallet", "Key and balance manager"],
-      ["block", "Confirmed transaction batch"],
-      ["asset", "Token or confidential balance"],
-      ["hash", "Fixed-length cryptographic digest"],
-      ["nonce", "Number used once"],
-      ["ledger", "Shared transaction record"],
-      ["node", "Network peer running protocol rules"],
-      ["mining", "Proof-of-work block production"],
-      ["mimblewimble", "Privacy protocol behind Beam"],
-      ["kernel", "Transaction proof element"],
-      ["utxo", "Unspent transaction output"],
-      ["entropy", "Randomness for key generation"],
-      ["mnemonic", "Human-readable seed words"],
-      ["private", "Spending key visibility"],
-      ["public", "Shareable identifier"],
-      ["address", "Destination for receiving funds"],
-      ["signature", "Cryptographic approval"],
-      ["multisig", "Multi-key authorization"],
-      ["cold", "Offline storage posture"],
-      ["hot", "Internet-connected wallet"],
-      ["airgap", "Physically isolated signing"],
-      ["checksum", "Integrity verification value"],
-      ["merkle", "Tree structure for proofs"],
-      ["genesis", "First block in a chain"],
-      ["fork", "Protocol or history split"],
-      ["consensus", "Network agreement rules"],
-      ["difficulty", "Target work threshold"],
-      ["epoch", "Time or block interval"],
-      ["halving", "Scheduled reward cut"],
-      ["fee", "Transaction processing cost"],
-      ["mempool", "Pending transaction queue"],
-      ["confirmation", "Inclusion in subsequent blocks"],
-      ["finality", "Irreversibility guarantee"],
-      ["privacy", "Protection of transaction details"],
-      ["stealth", "One-time recipient addressing"],
-      ["ring", "Signer ambiguity group"],
-      ["rangeproof", "Hidden-amount validity proof"],
-      ["pedersen", "Homomorphic commitment scheme"],
-      ["commit", "Binding cryptographic lock"],
-      ["verify", "Check proof validity"],
-      ["relay", "Propagate data across peers"],
-      ["gossip", "Peer-to-peer message spread"],
-      ["sync", "Catch up to chain tip"],
-      ["header", "Compact block metadata"],
-      ["orphan", "Disconnected candidate block"],
-      ["reorg", "Chain tip reorganization"],
-      ["equihash", "Memory-hard PoW family"],
-      ["shader", "Contract logic on Beam"],
-      ["escrow", "Conditional fund hold"],
-      ["atomic", "All-or-nothing swap"],
-      ["swap", "Cross-chain asset exchange"],
-      ["bridge", "Cross-network transfer rail"],
-      ["liquidity", "Available market depth"],
-      ["ticker", "Short asset symbol"],
-      ["supply", "Total issued units"],
-      ["mint", "Create new asset units"],
-      ["burn", "Permanently destroy units"],
-      ["treasury", "Reserve fund pool"],
-      ["audit", "Independent verification"],
-      ["开源", "Open-source software spirit"],
-      ["keypair", "Linked public and private keys"],
-      ["derivation", "Deterministic path calculation"],
-      ["passphrase", "Extra seed extension word"],
-      ["vault", "Time-locked or guarded storage"],
-      ["recovery", "Restoring from backup words"],
-      ["phishing", "Fake-site credential trap"],
-      ["spoofing", "Impersonating identity or data"],
-      ["replay", "Re-submitting valid message"],
-      ["script", "Programmable spending rules"],
-      ["opcode", "Low-level instruction"],
-      ["byte", "Eight-bit data unit"],
-      ["hexadecimal", "Base-16 representation"],
-      ["base58", "Checksummed text encoding"],
-      ["argon", "Memory-hard KDF"],
-      ["scrypt", "Key derivation algorithm"],
-      ["sha256", "256-bit hash standard"],
-      ["blake", "Fast cryptographic hash family"],
-      ["curve", "Elliptic math structure"],
-      ["secp", "Common elliptic curve family"],
-      ["schnorr", "Linear signature scheme"],
-      ["zkproof", "Zero-knowledge verification"],
-      ["witness", "Secret proof input"],
-      ["circuit", "Arithmetic proof graph"],
-      ["rollup", "Batched execution layer"],
-      ["channel", "Off-chain payment path"],
-      ["routing", "Forwarding over network hops"],
-      ["latency", "Network delay"],
-      ["throughput", "Transactions per second"],
-      ["quorum", "Minimum participant threshold"],
-      ["validator", "Attestation or block verifier"],
-      ["slashing", "Penalty for misbehavior"],
-      ["epochal", "Spanning multiple epochs"],
-      ["snapshot", "Point-in-time state archive"],
-      ["pruning", "Dropping old redundant data"],
-      ["testnet", "Experimental sandbox network"],
-      ["mainnet", "Live production network"]
-    ];
-    // Fix #64 to ASCII "opensource" so single-word scramble stays clean
-    scrambleBank[63] = ["opensource", "Publicly auditable code model"];
-
-    let scrambleIndex = 0;
-    let currentScrambled = "";
-
-    function shuffleWord(word) {
-      const arr = word.split("");
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      const joined = arr.join(" ").toUpperCase();
-      if (word.length > 1 && joined.replace(/\s+/g, "").toLowerCase() === word) {
-        return shuffleWord(word);
-      }
-      return joined;
+      const box = document.getElementById("hash-choices");
+      box.innerHTML = "";
+      candidates.forEach((cand) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = cand;
+        btn.addEventListener("click", async () => {
+          const h = await sha256Hex(cand);
+          if (!h) return;
+          document.getElementById("hash-status").textContent = h.startsWith(prefix)
+            ? `Match! "${cand}" → ${h.slice(0, 12)}...`
+            : `No match: "${cand}" starts with ${h.slice(0, 6)}.`;
+        });
+        box.appendChild(btn);
+      });
     }
+    initHashHunt();
 
-    function renderScramble() {
-      const [answer, hint] = scrambleBank[scrambleIndex];
-      currentScrambled = shuffleWord(answer);
-      document.getElementById("scramble-word").textContent = currentScrambled;
-      document.getElementById("scramble-hint").textContent = `Hint: ${hint} (${answer.length} letters)`;
-      document.getElementById("scramble-guess").value = "";
-      document.getElementById("scramble-status").textContent =
-        `Word ${scrambleIndex + 1} of ${scrambleBank.length}`;
+    // Anagram / Seed-Word Unscrambler
+    let scrTimerId = null, scrSec = 0, scrWords = [];
+    function shuffleWord(w) {
+      const out = w.split("").sort(() => Math.random() - 0.5).join("");
+      return out === w ? w.split("").reverse().join("") : out;
     }
-
-    function checkScramble() {
-      const guess = document.getElementById("scramble-guess").value.trim().toLowerCase();
-      const [answer] = scrambleBank[scrambleIndex];
-      const status = document.getElementById("scramble-status");
-      if (!guess) {
-        status.textContent = "Type a word first.";
-      } else if (guess === answer) {
-        status.textContent = `Correct! "${answer}" — hit Next Word for another.`;
-      } else {
-        status.textContent = "Not quite — try another rearrangement.";
-      }
+    function buildUnscramble() {
+      clearInterval(scrTimerId); scrSec = 0;
+      document.getElementById("unscramble-timer").textContent = "Time: 0s";
+      scrTimerId = setInterval(() => {
+        scrSec++;
+        document.getElementById("unscramble-timer").textContent = `Time: ${scrSec}s`;
+      }, 1000);
+      scrWords = [...CRYPTO_WORDS_50].sort(() => Math.random() - 0.5).slice(0, 12);
+      const list = document.getElementById("scramble-list");
+      list.innerHTML = "";
+      scrWords.forEach((word, i) => {
+        const div = document.createElement("div");
+        div.className = "scramble-item";
+        div.innerHTML = `<small>#${i + 1}</small><strong>${shuffleWord(word)}</strong><input id="scr-${i}" type="text" autocomplete="off" placeholder="unscramble..." />`;
+        list.appendChild(div);
+      });
+      document.getElementById("unscramble-status").textContent = "0 / 12 solved.";
     }
-
-    function reshuffleCurrent() {
-      const [answer] = scrambleBank[scrambleIndex];
-      currentScrambled = shuffleWord(answer);
-      document.getElementById("scramble-word").textContent = currentScrambled;
+    function checkUnscramble() {
+      let ok = 0;
+      scrWords.forEach((word, i) => {
+        if (document.getElementById(`scr-${i}`).value.trim().toLowerCase() === word) ok++;
+      });
+      document.getElementById("unscramble-status").textContent = `${ok} / 12 solved in ${scrSec}s.`;
+      if (ok === 12) clearInterval(scrTimerId);
     }
+    buildUnscramble();
 
-    function nextScramble() {
-      scrambleIndex = (scrambleIndex + 1) % scrambleBank.length;
-      renderScramble();
+    // Number-to-Index Grid (1-12)
+    let keyMap = [];
+    function buildIndexGrid() {
+      const positions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+      const shuffled = [...positions].sort(() => Math.random() - 0.5);
+      keyMap = shuffled.map((pos, i) => ({ token: `K-${(i + 1) * 7}`, pos }));
+      const grid = document.getElementById("idx-grid");
+      grid.innerHTML = "";
+      keyMap.forEach((entry, i) => {
+        const div = document.createElement("div");
+        div.className = "idx-cell";
+        const opts = positions.map(p => `<option value="${p}">Slot ${p}</option>`).join("");
+        div.innerHTML = `<small>${entry.token}</small><select id="idx-${i}">${opts}</select>`;
+        grid.appendChild(div);
+      });
+      document.getElementById("idx-status").textContent = "0 / 12 matched.";
     }
-
-    function randomScramble() {
-      scrambleIndex = Math.floor(Math.random() * scrambleBank.length);
-      renderScramble();
+    function checkIndexGrid() {
+      let ok = 0;
+      keyMap.forEach((entry, i) => {
+        if (Number(document.getElementById(`idx-${i}`).value) === entry.pos) ok++;
+      });
+      document.getElementById("idx-status").textContent = `${ok} / 12 matched.`;
     }
-
-    syncCipherControls();
-    renderScramble();
+    buildIndexGrid();
   </script>
 </body>
 </html>
