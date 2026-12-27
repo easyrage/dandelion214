@@ -247,6 +247,25 @@
       .span-2 { grid-column: auto; }
     }
     @media (max-width: 640px) {
+      .ticker-bar {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+      }
+      .ticker {
+        flex: 1 1 100%;
+        order: 1;
+        padding-bottom: 0.15rem;
+      }
+      .ticker-bar .mini-select,
+      .ticker-bar .mini-btn {
+        order: 2;
+        font-size: 0.74rem;
+        padding: 0.25rem 0.45rem;
+      }
+      .ticker-bar .mini-select {
+        flex: 1 1 auto;
+      }
       .deck-meta { grid-template-columns: 1fr; }
     }
   </style>
@@ -265,6 +284,7 @@
     <a href="claims.html">Claim Log</a>
     <a href="archive.html">History &amp; Replays</a>
   </aside>
+
   <div class="ticker-bar">
     <div class="ticker" id="ticker" role="region" aria-label="Announcements">
       <div class="ticker-track" id="ticker-track">
