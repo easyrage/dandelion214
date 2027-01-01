@@ -7,8 +7,9 @@
   <link rel="icon" href="1000007588.png" />
   <style>
     :root {
-      --bg: #070d16; --card: #0e1a2b; --line: rgba(126, 214, 223, 0.22);
-      --text: #eef6fb; --muted: #9cb3c9; --gold: #f5c451; --cyan: #57d6e6; --ok: #5be3a5;
+      --bg: #070d16; --surface: #0e1a2b; --surface-2: #091220;
+      --line: rgba(126, 214, 223, 0.22); --text: #eef6fb; --muted: #9cb3c9;
+      --gold: #f5c451; --cyan: #57d6e6; --ok: #5be3a5; --crimson: #ef476f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -16,43 +17,79 @@
       background: var(--bg); color: var(--text); line-height: 1.55;
     }
     a { color: var(--cyan); text-decoration: none; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 3rem; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
       gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
-    header { padding: 2rem 0 1rem; }
+    .nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.94rem; }
+    header { padding: 1.8rem 0 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.02rem; color: var(--gold); margin: 1rem 0 0.55rem; }
+    .sub { color: var(--muted); }
+
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 1.5rem; margin-bottom: 1.25rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 1.4rem; margin-bottom: 1.25rem; scroll-margin-top: 1.2rem;
     }
-    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }
-    .badge {
-      font-size: 0.78rem; font-weight: 700; color: var(--ok);
-      background: rgba(91, 227, 165, 0.12); border: 1px solid rgba(91, 227, 165, 0.35);
-      padding: 0.22rem 0.65rem; border-radius: 999px;
+    .card.r2-full {
+      border-color: rgba(245, 196, 81, 0.38);
+      background: linear-gradient(180deg, rgba(239, 71, 111, 0.06), var(--surface) 22%);
     }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(200px, 1fr)); gap: 0.7rem; margin-top: 0.75rem; }
-    @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); } }
-    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
-    .box { background: rgba(7, 13, 22, 0.7); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem; }
-    .box strong { color: var(--gold); display: block; font-size: 0.8rem; }
-    .box span { color: var(--muted); font-size: 0.9rem; }
-    .replay-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.9rem; }
-    input {
-      flex: 1; min-width: 220px; padding: 0.55rem 0.75rem; border-radius: 8px;
-      border: 1px solid var(--line); background: #070d16; color: var(--text);
+    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.65rem; }
+    .tag {
+      font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: rgba(91, 227, 165, 0.14); color: var(--ok); border: 1px solid rgba(91, 227, 165, 0.35);
     }
-    button {
-      padding: 0.55rem 1rem; border-radius: 8px; border: none; font-weight: 700;
-      background: var(--cyan); color: #06151d; cursor: pointer;
+    .tag.local { background: rgba(87, 214, 230, 0.14); color: var(--cyan); border-color: rgba(87, 214, 230, 0.35); }
+    .tag.holiday { background: rgba(245, 196, 81, 0.14); color: var(--gold); border-color: rgba(245, 196, 81, 0.38); }
+
+    .meta-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 0.6rem;
+      margin: 0.85rem 0 1rem;
     }
-    .status { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; }
-    .hash-out {
-      margin-top: 0.65rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem; color: var(--cyan); word-break: break-all;
+    @media (max-width: 720px) { .meta-strip { grid-template-columns: repeat(2, 1fr); } }
+    .meta-box {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.75rem;
     }
+    .meta-box small { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .meta-box strong { color: var(--gold); font-size: 0.92rem; }
+
+    .clue-grid { display: grid; grid-template-columns: repeat(3, minmax(190px, 1fr)); gap: 0.65rem; margin: 0.85rem 0; }
+    @media (max-width: 720px) { .clue-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .clue-grid { grid-template-columns: 1fr; } }
+    .clue { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem; font-size: 0.88rem; }
+    .clue strong { display: block; color: var(--gold); margin-bottom: 0.2rem; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; }
+    .clue span { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.25rem; }
+
+    .key-grid { display: grid; grid-template-columns: repeat(4, minmax(135px, 1fr)); gap: 0.55rem; margin: 0.65rem 0 0.9rem; }
+    @media (max-width: 680px) { .key-grid { grid-template-columns: repeat(2, 1fr); } }
+    .key-cell {
+      background: var(--surface-2); border: 1px solid rgba(245, 196, 81, 0.32);
+      border-radius: 10px; padding: 0.6rem 0.7rem; font-size: 0.86rem;
+    }
+    .key-cell strong { display: block; color: var(--cyan); }
+    .key-cell span { color: var(--gold); font-weight: 700; }
+
+    .claim-box {
+      background: var(--surface-2); border-left: 3px solid var(--gold);
+      border-radius: 10px; padding: 0.8rem 0.95rem; font-size: 0.9rem; color: var(--muted); margin: 0.85rem 0;
+    }
+    .claim-box strong { color: var(--text); }
+
+    .note-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.85rem; }
+    .note-row input {
+      flex: 1; min-width: 220px; padding: 0.58rem 0.75rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+    }
+    .btn {
+      padding: 0.58rem 0.95rem; border-radius: 10px; border: none; font-weight: 700;
+      cursor: pointer; background: var(--cyan); color: #06151d;
+    }
+    .status { margin-top: 0.5rem; font-size: 0.86rem; color: var(--muted); }
+    .mono { margin-top: 0.6rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); word-break: break-all; }
   </style>
 </head>
 <body>
@@ -60,97 +97,146 @@
     <nav class="topbar">
       <a href="index.html" style="font-weight:700; color:var(--text);">← Dandelion Signal Deck</a>
       <div class="nav">
+        <a href="index.html">Deck</a>
+        <a href="claims.html">Claim Log</a>
         <a href="archive.html">History &amp; Replays</a>
-        <a href="puzzles.html">Games &amp; Ciphers</a>
-        <a href="round2.html">Holiday Tree Layout</a>
+        <a href="puzzles.html">Puzzles &amp; Games</a>
+        <a href="cipher-lab.html">Cipher Lab</a>
+        <a href="learn.html">Keys Guide</a>
       </div>
     </nav>
 
     <header>
-      <h1>Puzzle History &amp; Replay Archive</h1>
-      <p style="color:var(--muted);">Completed rounds stay open for practice. Prizes are removed once a round is claimed.</p>
+      <h1>Puzzle History &amp; Replays</h1>
+      <p class="sub">Solved rounds remain available for practice with prizes removed.</p>
     </header>
 
-    <section id="r1" class="card">
+    <section class="card">
       <div class="head">
-        <h2>Round 1 — Warm-Up Hunt (Archived)</h2>
-        <span class="badge">Solved · No Prize</span>
+        <h2>Round 1 — 12-Word Clue Archive</h2>
+        <span class="tag">Solved · No Prize</span>
       </div>
-      <p style="color:var(--muted);">Original pool: 500 BEAM + 2,000 DAND (claimed). Replay all 12 ordered clues below for practice.</p>
-      <div class="grid">
-        <div class="box"><strong>Word 1</strong><span>A warm-blooded animal that has hair or fur and feeds milk to its young.</span></div>
-        <div class="box"><strong>Word 2</strong><span>The organ inside your skull that does all the thinking.</span></div>
-        <div class="box"><strong>Word 3</strong><span>One ring in a chain, or a clickable web URL.</span></div>
-        <div class="box"><strong>Word 4</strong><span>A doorway in, or an item added to a contest or diary.</span></div>
-        <div class="box"><strong>Word 5</strong><span>What lets you remember past moments (or RAM in a computer).</span></div>
-        <div class="box"><strong>Word 6</strong><span>To spot something, or a posted sign giving a heads-up.</span></div>
-        <div class="box"><strong>Word 7</strong><span>The gray cloud rising up from a campfire.</span></div>
-        <div class="box"><strong>Word 8</strong><span>A routine you do so often it becomes automatic.</span></div>
-        <div class="box"><strong>Word 9</strong><span>The sharp side of a knife, or the outer border of a cliff.</span></div>
-        <div class="box"><strong>Word 10</strong><span>A span of exactly ten years.</span></div>
-        <div class="box"><strong>Word 11</strong><span>Fishing gear, or knocking down the ball carrier in football.</span></div>
-        <div class="box"><strong>Word 12</strong><span>A 3D shape with six equal square faces, like a die.</span></div>
+      <p class="sub">Original pool: 1,000 BEAM + 5,000 DAND (claimed). Prize-free replay clues below.</p>
+      <div class="clue-grid">
+        <div class="clue"><strong>Word 1</strong>Opposite of stop or halt.</div>
+        <div class="clue"><strong>Word 2</strong>A small, round, juicy fruit.</div>
+        <div class="clue"><strong>Word 3</strong>A large body of salt water.</div>
+        <div class="clue"><strong>Word 4</strong>A bright object in the night sky.</div>
+        <div class="clue"><strong>Word 5</strong>A tall woody plant with branches.</div>
+        <div class="clue"><strong>Word 6</strong>A flowing body of fresh water.</div>
+        <div class="clue"><strong>Word 7</strong>A piece of furniture for sitting.</div>
+        <div class="clue"><strong>Word 8</strong>Frozen water that falls in winter.</div>
+        <div class="clue"><strong>Word 9</strong>A vehicle with two wheels.</div>
+        <div class="clue"><strong>Word 10</strong>A span of exactly ten years.</div>
+        <div class="clue"><strong>Word 11</strong>Fishing gear, or knocking down the ball carrier in football.</div>
+        <div class="clue"><strong>Word 12</strong>A 3D shape with six equal square faces, like a die.</div>
       </div>
-      <div class="replay-row">
-        <input id="r1-note" type="text" placeholder="Practice notes for Round 1 (local only)..." />
-        <button type="button" onclick="saveNote('r1')">Save Practice Note</button>
+      <div class="note-row">
+        <input id="note-r1" type="text" placeholder="Practice notes for Round 1 (local only)..." />
+        <button class="btn" type="button" onclick="saveNote('r1')">Save Practice Note</button>
       </div>
-      <div class="status" id="r1-status">Ready for replay.</div>
+      <div class="status" id="status-r1">Ready for replay.</div>
     </section>
 
-    <section id="r2" class="card">
+    <section id="round2-archive" class="card r2-full">
       <div class="head">
-        <h2>Round 2 — Holiday Tree Hunt (Archived)</h2>
-        <span class="badge">Solved · No Prize</span>
+        <div>
+          <span class="tag holiday" style="margin-bottom:0.45rem; display:inline-block;">Holiday Edition · Confidential Asset #214</span>
+          <h2>Round 2 — Holiday Tree Hunt (Archived)</h2>
+        </div>
+        <span class="tag">Solved · No Prize</span>
       </div>
-      <p style="color:var(--muted);">Original pool: 1,000 BEAM + 4,000 DAND (claimed). Revisit the shuffled ornament layout and key in <a href="round2.html">round2.html</a>.</p>
-      <div class="replay-row">
-        <input id="r2-note" type="text" placeholder="Practice notes for Round 2 (local only)..." />
-        <button type="button" onclick="saveNote('r2')">Save Practice Note</button>
+      <p class="sub">
+        An easy Christmas-tree hunt. The ornaments are shuffled—use the Number Key below to place each solved word into slots 1–12.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-box"><small>Prize Pool (Archived)</small><strong>1,000 BEAM + 4,000 DAND</strong></div>
+        <div class="meta-box"><small>Difficulty</small><strong>Easy (1 / 5 ★)</strong></div>
+        <div class="meta-box"><small>Order</small><strong>Shuffled Tree + Key</strong></div>
+        <div class="meta-box"><small>Theme</small><strong>🎄 Pine, Gold &amp; Crimson</strong></div>
       </div>
-      <div class="status" id="r2-status">Ready for replay.</div>
+
+      <h3>★ Tree &amp; Trunk Clues</h3>
+      <div class="clue-grid">
+        <div class="clue"><strong>Ornament A</strong>A group of birds flying together<span>Starts with F · 5 letters</span></div>
+        <div class="clue"><strong>Ornament B</strong>A small list marker—or projectile<span>Starts with B · 6 letters</span></div>
+        <div class="clue"><strong>Ornament C</strong>Underneath or lower in position<span>Starts with B · 5 letters</span></div>
+        <div class="clue"><strong>Ornament D</strong>Give strength, authority, or confidence<span>Starts with E · 7 letters</span></div>
+        <div class="clue"><strong>Ornament E</strong>A short written composition<span>Starts with E · 5 letters</span></div>
+        <div class="clue"><strong>Ornament F</strong>Turn rapidly around a center<span>Starts with S · 4 letters</span></div>
+        <div class="clue"><strong>Ornament G</strong>A low hum or holiday excitement<span>Starts with B · 4 letters</span></div>
+        <div class="clue"><strong>Ornament H</strong>Numbers, equations &amp; geometry<span>Starts with M · 4 letters</span></div>
+        <div class="clue"><strong>Ornament I</strong>Risk, hazard, or warning sign<span>Starts with D · 6 letters</span></div>
+        <div class="clue"><strong>Ornament J</strong>High-end comfort &amp; VIP living<span>Starts with L · 6 letters</span></div>
+        <div class="clue"><strong>Trunk K</strong>To take a solemn oath (or curse)<span>Starts with S · 5 letters</span></div>
+        <div class="clue"><strong>Trunk L</strong>Early in life; not old<span>Starts with Y · 5 letters</span></div>
+      </div>
+
+      <h3>Number Key (Tree → Seed Slot · 1 → 12 Order)</h3>
+      <div class="key-grid">
+        <div class="key-cell"><strong>Seed #1</strong><span>Ornament C</span></div>
+        <div class="key-cell"><strong>Seed #2</strong><span>Ornament J</span></div>
+        <div class="key-cell"><strong>Seed #3</strong><span>Ornament E</span></div>
+        <div class="key-cell"><strong>Seed #4</strong><span>Ornament H</span></div>
+        <div class="key-cell"><strong>Seed #5</strong><span>Ornament A</span></div>
+        <div class="key-cell"><strong>Seed #6</strong><span>Trunk K</span></div>
+        <div class="key-cell"><strong>Seed #7</strong><span>Ornament F</span></div>
+        <div class="key-cell"><strong>Seed #8</strong><span>Ornament I</span></div>
+        <div class="key-cell"><strong>Seed #9</strong><span>Ornament B</span></div>
+        <div class="key-cell"><strong>Seed #10</strong><span>Trunk L</span></div>
+        <div class="key-cell"><strong>Seed #11</strong><span>Ornament D</span></div>
+        <div class="key-cell"><strong>Seed #12</strong><span>Ornament G</span></div>
+      </div>
+
+      <div class="claim-box">
+        <strong>How to Claim (Historical Replay Note):</strong> Map Ornaments A–L using the key above, open Beam Wallet → <em>Restore Wallet</em>, enter the 12 lowercase words in order, and sweep the funds to your own wallet. (Round 2 is archived with no active prize.)
+      </div>
+
+      <div class="note-row">
+        <input id="note-r2" type="text" placeholder="Practice notes for Round 2 (local only)..." />
+        <button class="btn" type="button" onclick="saveNote('r2')">Save Practice Note</button>
+      </div>
+      <div class="status" id="status-r2">Ready for replay.</div>
     </section>
 
     <section id="replay-checker" class="card">
       <div class="head">
         <h2>Local SHA-256 Replay Checker</h2>
-        <span class="badge">Local Only</span>
+        <span class="tag local">Local Only</span>
       </div>
-      <p style="color:var(--muted);">Hash a practice clue or note locally in your browser to compare against a published digest (never paste live recovery phrases).</p>
-      <div class="replay-row">
-        <input id="sha-input" type="text" autocomplete="off" placeholder="Enter practice answer or label..." />
-        <button type="button" onclick="runLocalSha()">Compute SHA-256</button>
+      <p class="sub">Hash a practice clue or note locally in your browser to compare against a published digest (never paste live recovery phrases).</p>
+      <div class="note-row">
+        <input id="hash-input" type="text" placeholder="Enter practice answer or label..." />
+        <button class="btn" type="button" onclick="computeSha256()">Compute SHA-256</button>
       </div>
-      <div class="hash-out" id="sha-output">SHA-256: waiting for input</div>
+      <div class="mono" id="hash-output">SHA-256: waiting for input</div>
     </section>
   </div>
 
   <script>
-    function saveNote(round) {
-      const val = document.getElementById(`${round}-note`).value.trim();
-      localStorage.setItem(`dand_replay_${round}`, val);
-      document.getElementById(`${round}-status`).textContent =
-        val ? `Saved locally: "${val}"` : "Cleared local replay note.";
+    function saveNote(key) {
+      const val = document.getElementById(`note-${key}`).value.trim();
+      localStorage.setItem(`dand_archive_note_${key}`, val);
+      document.getElementById(`status-${key}`).textContent = val ? "Saved locally in this browser." : "Cleared local note.";
     }
-    ["r1", "r2"].forEach((round) => {
-      const saved = localStorage.getItem(`dand_replay_${round}`);
-      if (saved) {
-        document.getElementById(`${round}-note`).value = saved;
-        document.getElementById(`${round}-status`).textContent = `Loaded saved note: "${saved}"`;
-      }
-    });
 
-    async function runLocalSha() {
-      const text = document.getElementById("sha-input").value;
-      const out = document.getElementById("sha-output");
+    async function computeSha256() {
+      const text = document.getElementById("hash-input").value;
+      const out = document.getElementById("hash-output");
       if (!crypto?.subtle) {
-        out.textContent = "SHA-256: Web Crypto requires a local server or HTTPS.";
+        out.textContent = "SHA-256: Web Crypto unavailable in this context.";
         return;
       }
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
       const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
       out.textContent = `SHA-256: ${hex}`;
     }
+
+    ["r1", "r2"].forEach((k) => {
+      const saved = localStorage.getItem(`dand_archive_note_${k}`);
+      if (saved) document.getElementById(`note-${k}`).value = saved;
+    });
   </script>
 </body>
 </html>

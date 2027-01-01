@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Round 3 — 2027 NYE Finale — Dandelion (DAND)</title>
+  <link rel="icon" href="1000007588.png" />
+  <style>
+    :root {
+      --bg: #050a14;
+      --surface: rgba(12, 23, 41, 0.88);
+      --surface-2: rgba(8, 17, 31, 0.92);
+      --line: rgba(245, 196, 81, 0.28);
+      --text: #eef6fb;
+      --muted: #9cb3c9;
+      --gold: #f5c451;
+      --cyan: #57d6e6;
+      --ok: #5be3a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(245, 196, 81, 0.16), transparent 60%),
+        radial-gradient(760px 460px at 10% 10%, rgba(87, 214, 230, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid rgba(126, 214, 223, 0.22);
+    }
+    .nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.94rem; }
+
+    header { padding: 1.9rem 0 1.1rem; }
+    .pill {
+      display: inline-flex; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 0.28rem 0.72rem; border-radius: 999px;
+      background: rgba(245, 196, 81, 0.16); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.4);
+    }
+    h1 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); margin: 0.65rem 0 0.35rem; color: var(--gold); }
+    .sub { color: var(--muted); max-width: 64ch; }
+
+    .meta-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 0.65rem;
+      margin: 1.1rem 0 1.35rem;
+    }
+    @media (max-width: 720px) { .meta-strip { grid-template-columns: repeat(2, 1fr); } }
+    .meta-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 0.7rem 0.85rem;
+    }
+    .meta-box small { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .meta-box strong { color: var(--gold); font-size: 0.95rem; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 1.4rem; margin-bottom: 1.25rem;
+      box-shadow: 0 0 28px rgba(245, 196, 81, 0.08);
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.75rem;
+    }
+    h2 { font-size: 1.22rem; color: var(--gold); }
+    h3 { font-size: 0.98rem; color: var(--cyan); margin: 1.1rem 0 0.55rem; letter-spacing: 0.02em; }
+    .badge {
+      font-size: 0.75rem; font-weight: 700; padding: 0.22rem 0.62rem; border-radius: 999px;
+      background: rgba(87, 214, 230, 0.14); color: var(--cyan); border: 1px solid rgba(87, 214, 230, 0.35);
+    }
+
+    .tool-bridge {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 0.85rem; padding: 0.95rem 1.2rem; margin: 0 0 1.25rem;
+      background: rgba(87, 214, 230, 0.1); border: 1px solid rgba(87, 214, 230, 0.35);
+      border-radius: 14px;
+    }
+    .tool-bridge strong { display: block; color: var(--cyan); font-size: 0.98rem; }
+    .tool-bridge span { color: var(--muted); font-size: 0.86rem; }
+
+    .clue-grid { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 0.7rem; }
+    @media (max-width: 640px) { .clue-grid { grid-template-columns: 1fr; } }
+    .clue {
+      background: var(--surface-2); border: 1px solid rgba(126, 214, 223, 0.22);
+      border-radius: 12px; padding: 0.85rem 0.95rem;
+    }
+    .clue strong {
+      display: block; color: var(--gold); font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.28rem;
+    }
+    .clue p { font-size: 0.92rem; color: var(--text); }
+    .morse {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--cyan); font-size: 0.96rem; font-weight: 700; letter-spacing: 0.06em;
+      word-break: break-word;
+    }
+    .anagram {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--gold); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.14em;
+    }
+
+    .cipher-box {
+      background: var(--surface-2); border: 1px solid rgba(245, 196, 81, 0.42);
+      border-radius: 12px; padding: 0.95rem 1.05rem; margin: 0.75rem 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem; color: var(--cyan); word-break: break-word;
+    }
+    .key-hint {
+      font-size: 0.88rem; color: var(--muted);
+      background: rgba(245, 196, 81, 0.08); border-left: 3px solid var(--gold);
+      border-radius: 8px; padding: 0.7rem 0.9rem; margin-top: 0.65rem;
+    }
+    .decoder-row { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .decoder-row input {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid rgba(126, 214, 223, 0.28); border-radius: 10px;
+      padding: 0.52rem 0.72rem; font-size: 0.9rem; outline: none;
+    }
+    .decoder-row input[type="text"] { flex: 1; min-width: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .decoder-row input[type="number"] { width: 88px; }
+    .decoder-row input:focus { border-color: var(--gold); }
+
+    .scratch-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 720px) { .scratch-grid { grid-template-columns: repeat(2, 1fr); } }
+    .slot {
+      background: var(--surface-2); border: 1px solid rgba(126, 214, 223, 0.22);
+      border-radius: 10px; padding: 0.55rem 0.65rem;
+    }
+    .slot label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--gold); margin-bottom: 0.25rem; }
+    .slot input {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid rgba(126, 214, 223, 0.25); border-radius: 7px;
+      padding: 0.42rem 0.5rem; font-size: 0.88rem; outline: none;
+    }
+    .slot input:focus { border-color: var(--gold); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.95rem; }
+    .btn {
+      padding: 0.58rem 1rem; border-radius: 10px; border: none; font-weight: 700;
+      cursor: pointer; background: var(--gold); color: #161105; font-size: 0.88rem;
+      display: inline-block;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.94; }
+    .btn.cyan { background: var(--cyan); color: #06151d; }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid rgba(126, 214, 223, 0.28); }
+    .status { margin-top: 0.55rem; font-size: 0.85rem; color: var(--muted); }
+
+    .notice {
+      background: rgba(91, 227, 165, 0.08); border: 1px solid rgba(91, 227, 165, 0.35);
+      border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.9rem; color: var(--muted);
+    }
+    .notice strong { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="index.html" style="font-weight:700; color:var(--text);">← Dandelion Signal Deck</a>
+      <div class="nav">
+        <a href="index.html">Deck</a>
+        <a href="claims.html">Claim Log</a>
+        <a href="archive.html">History &amp; Replays</a>
+        <a href="puzzles.html">Puzzles &amp; Games</a>
+        <a href="cipher-lab.html">Cipher Lab</a>
+        <a href="learn.html">Keys Guide</a>
+      </div>
+    </nav>
+
+    <header>
+      <span class="pill">Round 3 · 2027 New Year's Eve Finale</span>
+      <h1>The Three-Stage Lock</h1>
+      <p class="sub">
+        Twelve shuffled words split across riddles, Morse code, and anagrams—plus a final cipher key to put them in order.
+      </p>
+    </header>
+
+    <div class="meta-strip">
+      <div class="meta-box"><small>Prize Pool</small><strong>2,027 BEAM + 2,027 DAND</strong></div>
+      <div class="meta-box"><small>Difficulty</small><strong>Easy (2 / 5 ★)</strong></div>
+      <div class="meta-box"><small>Structure</small><strong>3 Stages · Shuffled A–L</strong></div>
+      <div class="meta-box"><small>Asset ID</small><strong>Dandelion #214</strong></div>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Stage 1 — Decode the 12 Shuffled Words (A–L)</h2>
+        <span class="badge">No Order Given</span>
+      </div>
+      <p class="sub">Each clue solves to a single lowercase English word. Keep track of its letter (<strong>A–L</strong>) for Stage 2.</p>
+
+      <h3>Part I · Riddles (A–D)</h3>
+      <div class="clue-grid">
+        <div class="clue">
+          <strong>Clue A</strong>
+          <p>Fresh, cool, and crunchy—like cold winter air or a brand-new bill.</p>
+        </div>
+        <div class="clue">
+          <strong>Clue B</strong>
+          <p>Twin blades bound at the center that open to cut paper cleanly in two.</p>
+        </div>
+        <div class="clue">
+          <strong>Clue C</strong>
+          <p>Powered by the sun—think panels on a roof or rays in the sky.</p>
+        </div>
+        <div class="clue">
+          <strong>Clue D</strong>
+          <p>A child who has lost both parents.</p>
+        </div>
+      </div>
+
+      <h3>Part II · Morse Signals (E–H)</h3>
+      <div class="clue-grid">
+        <div class="clue">
+          <strong>Clue E</strong>
+          <p class="morse">.- -.-. - --- .-.</p>
+        </div>
+        <div class="clue">
+          <strong>Clue F</strong>
+          <p class="morse">.--. .- ... ...</p>
+        </div>
+        <div class="clue">
+          <strong>Clue G</strong>
+          <p class="morse">--. ..- .. -.. .</p>
+        </div>
+        <div class="clue">
+          <strong>Clue H</strong>
+          <p class="morse">... .- .-.. ..- - .</p>
+        </div>
+      </div>
+
+      <h3>Part III · Anagrams (I–L)</h3>
+      <div class="clue-grid">
+        <div class="clue">
+          <strong>Clue I</strong>
+          <p class="anagram">L L E S</p>
+        </div>
+        <div class="clue">
+          <strong>Clue J</strong>
+          <p class="anagram">G A T</p>
+        </div>
+        <div class="clue">
+          <strong>Clue K</strong>
+          <p class="anagram">S C R I L Y</p>
+        </div>
+        <div class="clue">
+          <strong>Clue L</strong>
+          <p class="anagram">T A P E I N T</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="tool-bridge">
+      <div>
+        <strong>Two-Way Morse Translator</strong>
+        <span>Need audio or reverse lookup for Clues E–H? Open the Morse translator on the Cipher page.</span>
+      </div>
+      <a class="btn cyan" href="cipher-lab.html#morse">Open Morse Translator →</a>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Stage 2 — The 2027 Extra Check (Order Key)</h2>
+        <span class="badge">Caesar Shift</span>
+      </div>
+      <p class="sub">
+        Once you have solved clues <strong>A–L</strong>, decode the sequence below to reveal which letter belongs in <strong>Seed Slot 1 through Seed Slot 12</strong> (left to right):
+      </p>
+      <div class="cipher-box">
+        1:K &nbsp; 2:N &nbsp; 3:P &nbsp; 4:J &nbsp; 5:L &nbsp; 6:R &nbsp; 7:I &nbsp; 8:M &nbsp; 9:Q &nbsp; 10:S &nbsp; 11:O &nbsp; 12:H
+      </div>
+      <div class="key-hint">
+        <strong>Extra Check Hint:</strong> Every letter above has been shifted <strong>forward by 7</strong> in the alphabet (Caesar +7). Shift each letter <strong>back by 7</strong> (e.g., <code>H → A</code>) to get the real clue letter for each slot. Use the decoder below to verify your shift.
+      </div>
+      <div class="decoder-row">
+        <input id="caesar-input" type="text" value="K" aria-label="Caesar text to decode" />
+        <input id="caesar-shift" type="number" value="-7" min="-25" max="25" aria-label="Shift amount" />
+        <button class="btn" type="button" onclick="runCaesar()">Decode</button>
+      </div>
+      <div class="status" id="caesar-output">Enter a letter above and click Decode.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Stage 3 — Local Scratchpad (Offline-Safe)</h2>
+        <span class="badge">Browser Storage Only</span>
+      </div>
+      <p class="sub">
+        Use this grid to arrange your 12 lowercase words before opening your official Beam wallet app. Nothing you type here leaves your device.
+      </p>
+      <div class="scratch-grid" id="scratch-grid"></div>
+      <div class="actions">
+        <button class="btn" type="button" onclick="saveScratch()">Save Locally</button>
+        <button class="btn ghost" type="button" onclick="clearScratch()">Clear Grid</button>
+      </div>
+      <div class="status" id="scratch-status">Saved locally in this browser only.</div>
+    </section>
+
+    <div class="notice">
+      <strong>Safety Note:</strong> Never enter a recovery phrase into any website. Once you have the 12 words in order, open your own verified Beam Wallet app, restore the wallet there, and sweep the full <strong>2,027 BEAM + 2,027 DAND</strong> prize to a fresh address right away.
+    </div>
+  </div>
+
+  <script>
+    (function initFireworks() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("fireworks-canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const palette = ["#f5c451", "#57d6e6", "#5be3a5", "#c084fc", "#ff6b8b"];
+      const sparks = [];
+      let w = 0;
+      let h = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function burst() {
+        const cx = w * (0.12 + Math.random() * 0.76);
+        const cy = h * (0.12 + Math.random() * 0.45);
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+          const speed = 1.4 + Math.random() * 3.1;
+          sparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.35,
+            alpha: 0.78,
+            decay: 0.012 + Math.random() * 0.011,
+            size: 1.6 + Math.random() * 1.8,
+            color
+          });
+        }
+      }
+
+      let lastBurst = 0;
+      function frame(now) {
+        ctx.clearRect(0, 0, w, h);
+        if (now - lastBurst > 1150 && sparks.length < 240) {
+          burst();
+          lastBurst = now;
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(frame);
+      }
+
+      burst();
+      requestAnimationFrame(frame);
+    })();
+
+    function runCaesar() {
+      const text = document.getElementById("caesar-input").value.trim();
+      const outEl = document.getElementById("caesar-output");
+      if (!text) {
+        outEl.textContent = "Enter a letter above and click Decode.";
+        return;
+      }
+      const shift = ((Number(document.getElementById("caesar-shift").value) % 26) + 26) % 26;
+      const out = text.replace(/[a-z]/gi, (ch) => {
+        const base = ch >= "a" ? 97 : 65;
+        return String.fromCharCode(((ch.charCodeAt(0) - base + shift) % 26) + base);
+      });
+      outEl.textContent = `Decoded: ${out}`;
+    }
+
+    const grid = document.getElementById("scratch-grid");
+    for (let i = 1; i <= 12; i++) {
+      const div = document.createElement("div");
+      div.className = "slot";
+      div.innerHTML = `<label for="slot-${i}">Slot #${i}</label><input id="slot-${i}" type="text" autocomplete="off" spellcheck="false" placeholder="word ${i}" />`;
+      grid.appendChild(div);
+    }
+
+    function loadScratch() {
+      for (let i = 1; i <= 12; i++) {
+        const val = localStorage.getItem(`dand_r3_slot_${i}`);
+        if (val) document.getElementById(`slot-${i}`).value = val;
+      }
+    }
+
+    function saveScratch() {
+      for (let i = 1; i <= 12; i++) {
+        const val = document.getElementById(`slot-${i}`).value.trim().toLowerCase();
+        localStorage.setItem(`dand_r3_slot_${i}`, val);
+      }
+      document.getElementById("scratch-status").textContent = "Saved locally in this browser.";
+    }
+
+    function clearScratch() {
+      for (let i = 1; i <= 12; i++) {
+        localStorage.removeItem(`dand_r3_slot_${i}`);
+        document.getElementById(`slot-${i}`).value = "";
+      }
+      document.getElementById("scratch-status").textContent = "Grid cleared.";
+    }
+
+    loadScratch();
+  </script>
+</body>
+</html>

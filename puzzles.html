@@ -143,12 +143,6 @@
     .idx-cell { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem; }
     .idx-cell small { display: block; color: var(--gold); font-weight: 700; margin-bottom: 0.3rem; }
     .idx-cell select { width: 100%; padding: 0.45rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
-
-    @media (max-width: 640px) {
-      .hub-arena { height: 460px; }
-      .dandelion-core { width: 112px; height: 112px; }
-      .seed-pod { min-width: 72px; padding: 0.25rem 0.45rem; font-size: 0.64rem; }
-    }
   </style>
 </head>
 <body>
@@ -287,8 +281,8 @@
         const angle = (Math.PI * 2 * i) / defs.length;
         return {
           el,
-          x: arena.clientWidth * 0.5 + Math.cos(angle) * 145 - 48,
-          y: arena.clientHeight * 0.5 + Math.sin(angle) * 135 - 24,
+          x: arena.clientWidth * 0.5 + Math.cos(angle) * 165 - 48,
+          y: arena.clientHeight * 0.5 + Math.sin(angle) * 150 - 24,
           vx: (i % 2 === 0 ? 1 : -1) * (0.7 + (i % 3) * 0.2),
           vy: (i % 3 === 0 ? -1 : 1) * (0.65 + ((i + 1) % 3) * 0.18),
           w: 96, h: 44
@@ -306,13 +300,11 @@
         const coreRect = coreEl.getBoundingClientRect(), arenaRect = arena.getBoundingClientRect();
         const cx = coreRect.left - arenaRect.left + coreRect.width / 2;
         const cy = coreRect.top - arenaRect.top + coreRect.height / 2;
-        const coreR = coreRect.width / 2 + 6;
-        const isMobile = window.innerWidth <= 640;
+        const coreR = coreRect.width / 2 + 12;
 
         if (!paused) {
           for (const p of pods) {
-            p.w = p.el.offsetWidth || (isMobile ? 72 : 96);
-            p.h = p.el.offsetHeight || 40;
+            p.w = p.el.offsetWidth || 96; p.h = p.el.offsetHeight || 44;
             p.x += p.vx; p.y += p.vy;
             if (p.x < 6) { p.x = 6; p.vx = Math.abs(p.vx); }
             if (p.x + p.w > W - 6) { p.x = W - 6 - p.w; p.vx = -Math.abs(p.vx); }
@@ -321,7 +313,7 @@
 
             const dx = (p.x + p.w / 2) - cx, dy = (p.y + p.h / 2) - cy;
             const dist = Math.hypot(dx, dy) || 1;
-            const minD = coreR + Math.min(p.w, p.h) * (isMobile ? 0.35 : 0.45);
+            const minD = coreR + Math.min(p.w, p.h) * 0.45;
             if (dist < minD) {
               const nx = dx / dist, ny = dy / dist;
               p.x = cx + nx * minD - p.w / 2; p.y = cy + ny * minD - p.h / 2;
@@ -334,7 +326,7 @@
               const a = pods[i], b = pods[j];
               const dx = (b.x + b.w / 2) - (a.x + a.w / 2);
               const dy = (b.y + b.h / 2) - (a.y + a.h / 2);
-              const dist = Math.hypot(dx, dy) || 1, minD = isMobile ? 68 : 96;
+              const dist = Math.hypot(dx, dy) || 1, minD = 96;
               if (dist < minD) {
                 const nx = dx / dist, ny = dy / dist, push = (minD - dist) * 0.5;
                 a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
