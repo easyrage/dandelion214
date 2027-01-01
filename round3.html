@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Round 3 — 2027 NYE Finale — Dandelion (DAND)</title>
+  <title>Round 3 (Claimed) — 2027 NYE Finale — Dandelion (DAND)</title>
   <link rel="icon" href="1000007588.png" />
   <style>
     :root {
@@ -21,7 +21,7 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(900px 420px at 85% -5%, rgba(245, 196, 81, 0.16), transparent 60%),
+        radial-gradient(900px 420px at 85% -5%, rgba(91, 227, 165, 0.12), transparent 60%),
         radial-gradient(760px 460px at 10% 10%, rgba(87, 214, 230, 0.14), transparent 60%),
         var(--bg);
       color: var(--text);
@@ -30,12 +30,8 @@
       overflow-x: hidden;
     }
     #fireworks-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
     }
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -51,14 +47,25 @@
     .pill {
       display: inline-flex; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.05em;
       text-transform: uppercase; padding: 0.28rem 0.72rem; border-radius: 999px;
-      background: rgba(245, 196, 81, 0.16); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.4);
+      background: rgba(91, 227, 165, 0.16); color: var(--ok); border: 1px solid rgba(91, 227, 165, 0.45);
     }
     h1 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); margin: 0.65rem 0 0.35rem; color: var(--gold); }
     .sub { color: var(--muted); max-width: 64ch; }
 
+    .claimed-banner {
+      margin: 1rem 0 1.15rem;
+      background: rgba(91, 227, 165, 0.12);
+      border: 1px solid rgba(91, 227, 165, 0.45);
+      border-radius: 14px;
+      padding: 0.95rem 1.15rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .claimed-banner strong { color: var(--ok); }
+
     .meta-strip {
       display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 0.65rem;
-      margin: 1.1rem 0 1.35rem;
+      margin: 0 0 1.35rem;
     }
     @media (max-width: 720px) { .meta-strip { grid-template-columns: repeat(2, 1fr); } }
     .meta-box {
@@ -187,16 +194,20 @@
     </nav>
 
     <header>
-      <span class="pill">Round 3 · 2027 New Year's Eve Finale</span>
+      <span class="pill">Round 3 · Prize Claimed &amp; Archived</span>
       <h1>The Three-Stage Lock</h1>
       <p class="sub">
-        Twelve shuffled words split across riddles, Morse code, and anagrams—plus a final cipher key to put them in order.
+        Replay snapshot of the 2027 NYE finale puzzle. The live prize has already been found and swept.
       </p>
     </header>
 
+    <div class="claimed-banner">
+      <strong>Prize Found:</strong> The 2,027 BEAM + 2,027 DAND reward for Round 3 has been claimed. This page remains up for replay and archive reference. See the <a href="claims.html">Claim Log</a> or <a href="archive.html">History &amp; Replays</a>.
+    </div>
+
     <div class="meta-strip">
-      <div class="meta-box"><small>Prize Pool</small><strong>2,027 BEAM + 2,027 DAND</strong></div>
-      <div class="meta-box"><small>Difficulty</small><strong>Easy (2 / 5 ★)</strong></div>
+      <div class="meta-box"><small>Status</small><strong style="color:var(--ok);">Claimed</strong></div>
+      <div class="meta-box"><small>Original Pool</small><strong>2,027 BEAM + 2,027 DAND</strong></div>
       <div class="meta-box"><small>Structure</small><strong>3 Stages · Shuffled A–L</strong></div>
       <div class="meta-box"><small>Asset ID</small><strong>Dandelion #214</strong></div>
     </div>
@@ -204,7 +215,7 @@
     <section class="card">
       <div class="card-head">
         <h2>Stage 1 — Decode the 12 Shuffled Words (A–L)</h2>
-        <span class="badge">No Order Given</span>
+        <span class="badge">Replay Mode</span>
       </div>
       <p class="sub">Each clue solves to a single lowercase English word. Keep track of its letter (<strong>A–L</strong>) for Stage 2.</p>
 
@@ -301,11 +312,11 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>Stage 3 — Local Scratchpad (Offline-Safe)</h2>
+        <h2>Stage 3 — Local Scratchpad (Replay Only)</h2>
         <span class="badge">Browser Storage Only</span>
       </div>
       <p class="sub">
-        Use this grid to arrange your 12 lowercase words before opening your official Beam wallet app. Nothing you type here leaves your device.
+        Use this grid to practice ordering the 12 words locally. Nothing you type here leaves your device, and no prize remains in the wallet.
       </p>
       <div class="scratch-grid" id="scratch-grid"></div>
       <div class="actions">
@@ -316,7 +327,7 @@
     </section>
 
     <div class="notice">
-      <strong>Safety Note:</strong> Never enter a recovery phrase into any website. Once you have the 12 words in order, open your own verified Beam Wallet app, restore the wallet there, and sweep the full <strong>2,027 BEAM + 2,027 DAND</strong> prize to a fresh address right away.
+      <strong>Archive Note:</strong> Round 3 is complete and claimed. For safety, never enter live recovery phrases into any website.
     </div>
   </div>
 
@@ -329,15 +340,12 @@
 
       const palette = ["#f5c451", "#57d6e6", "#5be3a5", "#c084fc", "#ff6b8b"];
       const sparks = [];
-      let w = 0;
-      let h = 0;
+      let w = 0, h = 0;
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resize();
@@ -352,14 +360,10 @@
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
           const speed = 1.4 + Math.random() * 3.1;
           sparks.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.35,
-            alpha: 0.78,
-            decay: 0.012 + Math.random() * 0.011,
-            size: 1.6 + Math.random() * 1.8,
-            color
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.35,
+            alpha: 0.78, decay: 0.012 + Math.random() * 0.011,
+            size: 1.6 + Math.random() * 1.8, color
           });
         }
       }
@@ -367,31 +371,18 @@
       let lastBurst = 0;
       function frame(now) {
         ctx.clearRect(0, 0, w, h);
-        if (now - lastBurst > 1150 && sparks.length < 240) {
-          burst();
-          lastBurst = now;
-        }
+        if (now - lastBurst > 1150 && sparks.length < 240) { burst(); lastBurst = now; }
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.045;
-          p.vx *= 0.985;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
+          p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.985; p.alpha -= p.decay;
+          if (p.alpha <= 0) { sparks.splice(i, 1); continue; }
           ctx.globalAlpha = Math.max(0, p.alpha);
           ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
         requestAnimationFrame(frame);
       }
-
       burst();
       requestAnimationFrame(frame);
     })();
@@ -399,10 +390,7 @@
     function runCaesar() {
       const text = document.getElementById("caesar-input").value.trim();
       const outEl = document.getElementById("caesar-output");
-      if (!text) {
-        outEl.textContent = "Enter a letter above and click Decode.";
-        return;
-      }
+      if (!text) { outEl.textContent = "Enter a letter above and click Decode."; return; }
       const shift = ((Number(document.getElementById("caesar-shift").value) % 26) + 26) % 26;
       const out = text.replace(/[a-z]/gi, (ch) => {
         const base = ch >= "a" ? 97 : 65;
@@ -425,7 +413,6 @@
         if (val) document.getElementById(`slot-${i}`).value = val;
       }
     }
-
     function saveScratch() {
       for (let i = 1; i <= 12; i++) {
         const val = document.getElementById(`slot-${i}`).value.trim().toLowerCase();
@@ -433,7 +420,6 @@
       }
       document.getElementById("scratch-status").textContent = "Saved locally in this browser.";
     }
-
     function clearScratch() {
       for (let i = 1; i <= 12; i++) {
         localStorage.removeItem(`dand_r3_slot_${i}`);
@@ -441,7 +427,6 @@
       }
       document.getElementById("scratch-status").textContent = "Grid cleared.";
     }
-
     loadScratch();
   </script>
 </body>
